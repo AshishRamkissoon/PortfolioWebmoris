@@ -94,11 +94,18 @@
     @apply px-7 py-3.5 text-base;
   }
 
+  /* Menu links: black and bold so the menu stands out; the current page is teal and underlined. */
   .nav-link {
-    @apply text-sm font-medium text-ink-300 transition hover:text-ink-100;
+    @apply relative text-sm font-semibold text-black transition hover:text-lagoon;
 
     &[aria-current="page"] {
       @apply text-lagoon;
+
+      &::after {
+        content: "";
+        @apply absolute -bottom-1.5 left-0 h-0.5 w-full rounded-full;
+        background: linear-gradient(90deg, var(--color-lagoon), var(--color-sea), var(--color-coral));
+      }
     }
   }
 

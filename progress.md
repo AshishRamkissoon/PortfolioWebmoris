@@ -49,6 +49,7 @@
 
 ## Activity Log
 <!-- Newest entry first. Format: YYYY-MM-DD — Phase N — event — short note -->
+- 2026-11-25 — Phase 18 — Owner change — Top menu links black and bold so the menu stands out; the current page is teal with a gradient underline (desktop and phone menu).
 - 2026-11-25 — Phase 18 — Ready for review (update) — Bolder colour, gradients, 3D and SVG after owner feedback ("should be standing out a bit more"): gradient buttons (lagoon → ocean blue) and eyebrow dashes; Home hero with drifting colour blobs, layered animated SVG ocean waves and a brighter three-colour 3D dot wave (fades out behind the text); Home ready-made and packages sections in a gradient band with SVG wave edges; gradient icon tiles (teal and coral/sun), gradient step numbers, gradient border on "Recommended"; 3D tilt on ready-made and package cards; navy-to-teal call-to-action band with SVG wave lines; soft colour at the top of every page. Animations off with reduced motion; no sideways scrolling on phones. All tests pass; ruff clean.
 - 2026-11-25 — Phase 18 — Back in progress — Owner: "it should be standing out a bit more with colour, gradient alongside with 3d aspects and svg."
 - 2026-11-25 — Phase 18 — Ready for review — "Lagoon" light theme (branch `phase/18-lagoon-theme`).
