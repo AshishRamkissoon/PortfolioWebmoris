@@ -113,11 +113,12 @@
     @apply text-sm font-semibold tracking-widest text-ink-100 uppercase;
   }
 
+  /* Black top bar so the menu stands out (overrides for its contents are at the end of the file). */
   .site-header {
-    @apply border-b border-transparent transition-colors duration-300;
+    @apply border-b border-white/10 bg-[#0a0e13] text-white transition-colors duration-300;
 
     &.is-scrolled {
-      @apply border-ink-800 bg-ink-950/70 backdrop-blur-xl;
+      @apply bg-[#0a0e13]/95 backdrop-blur-xl;
     }
   }
 
@@ -603,4 +604,41 @@
   .hero-window-image {
     transition: none;
   }
+}
+
+/* Black top bar: light text inside it. Unlayered so it wins over the utility classes
+   shared with other places (language switcher, mobile menu panel). */
+.site-header .nav-link {
+  color: rgb(255 255 255 / 0.88);
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link[aria-current="page"] {
+  color: var(--color-sea);
+}
+
+.site-header [hreflang] {
+  color: rgb(255 255 255 / 0.7);
+}
+
+.site-header [hreflang]:hover {
+  color: #ffffff;
+}
+
+.site-header [hreflang][aria-current="true"] {
+  background: #ffffff;
+  color: #0a0e13;
+}
+
+.site-header [aria-controls="mobile-menu"] {
+  color: #ffffff;
+}
+
+.site-header [aria-controls="mobile-menu"]:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.site-header #mobile-menu {
+  background: #0a0e13;
+  border-color: rgb(255 255 255 / 0.1);
 }
