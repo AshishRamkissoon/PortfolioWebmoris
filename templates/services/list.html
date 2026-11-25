@@ -22,7 +22,7 @@
     <li id="{{ service.slug }}" class="grid scroll-mt-28 gap-8 py-14 lg:grid-cols-[2fr_3fr] lg:gap-16">
       <div data-reveal>
         <div class="flex items-center gap-4">
-          <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-ink-800 text-lagoon">{% include "components/icon.html" with name=service.icon %}</span>
+          <span class="icon-tile size-11">{% include "components/icon.html" with name=service.icon %}</span>
           <p class="eyebrow">{{ forloop.counter|stringformat:"02d" }} — {{ service.group.name }}</p>
         </div>
         <h2 class="mt-5 font-display text-3xl font-bold sm:text-4xl">{{ service.title }}</h2>

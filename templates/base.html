@@ -47,7 +47,8 @@
   {% include "partials/announcement.html" %}
   {% include "partials/header.html" %}
 
-  <main id="main">
+  <main id="main" class="relative isolate">
+    <div class="page-glow" aria-hidden="true"></div>
     {% block content %}{% endblock %}
   </main>
 

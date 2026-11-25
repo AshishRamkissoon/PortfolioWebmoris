@@ -38,7 +38,7 @@ const vertexShader = /* glsl */ `
     vMix = aMix;
     vHeight = wave;
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
-    gl_PointSize = (2.2 + wave * 1.2) * (12.0 / -mv.z);
+    gl_PointSize = (2.8 + wave * 1.8) * (12.0 / -mv.z);
     gl_Position = projectionMatrix * mv;
   }
 `;
@@ -46,15 +46,19 @@ const vertexShader = /* glsl */ `
 const fragmentShader = /* glsl */ `
   uniform vec3 uSea;
   uniform vec3 uCoral;
+  uniform vec3 uOcean;
   varying float vMix;
   varying float vHeight;
 
   void main() {
     float r = length(gl_PointCoord - 0.5);
     if (r > 0.5) discard;
-    vec3 color = mix(uCoral, uSea, vMix);
+    // Coral on the left, sea in the middle, deep ocean blue on the right.
+    vec3 color = vMix < 0.5 ? mix(uCoral, uSea, vMix * 2.0) : mix(uSea, uOcean, vMix * 2.0 - 1.0);
     // Normal blending on a light page: softer alpha so the wave stays in the background.
-    float alpha = smoothstep(0.5, 0.0, r) * (0.14 + clamp(vHeight, 0.0, 1.0) * 0.3);
+    float alpha = smoothstep(0.5, 0.0, r) * (0.28 + clamp(vHeight, 0.0, 1.0) * 0.5);
+    // Fade out on the left, where the headline and buttons sit.
+    alpha *= smoothstep(0.38, 0.72, vMix);
     gl_FragColor = vec4(color, alpha);
   }
 `;
@@ -89,6 +93,7 @@ export function initHero3D(container) {
     uPointer: { value: [0, 0] },
     uSea: { value: new Color("#14a6b3") },
     uCoral: { value: new Color("#f0705a") },
+    uOcean: { value: new Color("#0f5f8c") },
   };
   const material = new ShaderMaterial({
     uniforms,

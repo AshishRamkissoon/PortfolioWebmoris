@@ -26,6 +26,8 @@
   --color-sea: #14a6b3; /* decoration: gradients, dots, glows */
   --color-coral: #f0705a; /* decoration: accents, gradient end */
   --color-coral-deep: #c4452e; /* coral for text: prices, labels, errors */
+  --color-sun: #f7b538; /* decoration: warm highlights */
+  --color-ocean: #0f5f8c; /* deep blue end of gradients (white text passes AA) */
 
   --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
@@ -62,7 +64,13 @@
   }
 
   .eyebrow {
-    @apply text-sm font-semibold tracking-[0.2em] text-lagoon uppercase;
+    @apply inline-flex items-center gap-3 text-sm font-semibold tracking-[0.2em] text-lagoon uppercase;
+
+    &::before {
+      content: "";
+      @apply h-0.5 w-7 shrink-0 rounded-full;
+      background: linear-gradient(90deg, var(--color-lagoon), var(--color-sea), var(--color-coral));
+    }
   }
 
   .text-gradient {
@@ -74,7 +82,8 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-full bg-lagoon px-5 py-2.5 text-sm font-semibold text-ink-950 transition hover:shadow-glow hover:brightness-110;
+    @apply inline-flex items-center justify-center rounded-full bg-lagoon px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:brightness-110;
+    background-image: linear-gradient(120deg, var(--color-lagoon), var(--color-ocean));
   }
 
   .btn-ghost {
@@ -192,7 +201,10 @@
     @apply relative flex h-full flex-col rounded-card border border-ink-800 bg-ink-900 p-8 shadow-soft;
 
     &.is-popular {
-      @apply border-2 border-lagoon shadow-glow;
+      @apply border-2 border-transparent shadow-glow;
+      background:
+        linear-gradient(var(--color-ink-900), var(--color-ink-900)) padding-box,
+        linear-gradient(130deg, var(--color-lagoon), var(--color-sea) 45%, var(--color-coral)) border-box;
     }
   }
 
@@ -331,7 +343,7 @@
   }
 
   .hero-window {
-    @apply relative block overflow-hidden rounded-card border border-ink-700 bg-ink-900 shadow-2xl shadow-night/30 transition-colors hover:border-lagoon/60;
+    @apply relative block overflow-hidden rounded-card border border-ink-700 bg-ink-900 shadow-[0_40px_80px_-30px_rgb(10_117_128/0.55)] transition-colors hover:border-lagoon/60;
   }
 
   .hero-window-bar {
@@ -385,17 +397,89 @@
       radial-gradient(32rem 24rem at 0% 65%, rgb(240 112 90 / 0.1), transparent 65%);
   }
 
-  /* Full-width mist background behind a contained section (the section keeps its width). */
-  .section-mist {
-    @apply py-24;
-    background: var(--color-mist);
-    box-shadow: 0 0 0 100vmax var(--color-mist);
-    clip-path: inset(0 -100vmax);
+  /* Tinted full-width band with SVG wave edges (components/wave.html), e.g. Home sections. */
+  .band-tint {
+    @apply relative isolate mt-16 overflow-hidden py-36;
+    background: linear-gradient(160deg, #dff2f3 0%, #eef6f2 48%, #fde9e0 100%);
+
+    &::before {
+      content: "";
+      @apply pointer-events-none absolute inset-0 -z-10;
+      background:
+        radial-gradient(36rem 26rem at 92% 18%, rgb(20 166 179 / 0.22), transparent 65%),
+        radial-gradient(30rem 22rem at 4% 85%, rgb(247 181 56 / 0.2), transparent 65%);
+    }
+  }
+
+  .wave {
+    @apply pointer-events-none absolute inset-x-0 h-16 w-full text-ink-950 sm:h-24;
+
+    &.wave-top {
+      @apply top-0;
+    }
+
+    &.wave-bottom {
+      @apply bottom-0 rotate-180;
+    }
+  }
+
+  /* Gradient icon tiles (white icon on lagoon → ocean, or coral → sun). */
+  .icon-tile {
+    @apply grid shrink-0 place-items-center rounded-xl text-white shadow-[0_10px_24px_-12px_rgb(10_117_128/0.7)];
+    background: linear-gradient(135deg, var(--color-sea), var(--color-lagoon) 55%, var(--color-ocean));
+
+    &.is-warm {
+      @apply shadow-[0_10px_24px_-12px_rgb(240_112_90/0.8)];
+      background: linear-gradient(135deg, var(--color-sun), var(--color-coral) 60%, var(--color-coral-deep));
+    }
+  }
+
+  /* Soft colour at the top of every page; the Home hero adds moving blobs on top. */
+  .page-glow {
+    @apply pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46rem];
+    background:
+      radial-gradient(42rem 26rem at 88% 0%, rgb(20 166 179 / 0.2), transparent 70%),
+      radial-gradient(34rem 22rem at 0% 30%, rgb(240 112 90 / 0.12), transparent 70%);
+  }
+
+  .hero-blobs {
+    @apply pointer-events-none absolute inset-0 -z-10;
+
+    & span {
+      @apply absolute block rounded-full opacity-50 blur-3xl;
+    }
+
+    & span:nth-child(1) {
+      @apply top-[-10%] right-[-6%] size-[34rem];
+      background: radial-gradient(circle, var(--color-sea), transparent 68%);
+    }
+
+    & span:nth-child(2) {
+      @apply bottom-[5%] left-[-12%] size-[28rem];
+      background: radial-gradient(circle, var(--color-coral), transparent 68%);
+      opacity: 0.35;
+    }
+
+    & span:nth-child(3) {
+      @apply top-[8%] right-[38%] size-[20rem];
+      background: radial-gradient(circle, var(--color-sun), transparent 68%);
+      opacity: 0.35;
+    }
+  }
+
+  /* Hero: layered, slowly drifting ocean waves along the bottom edge. */
+  .hero-waves {
+    @apply pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-28 overflow-hidden sm:h-36;
+
+    & svg {
+      @apply absolute bottom-0 left-0 h-full w-[200%];
+    }
   }
 
   /* The one dark band (final call to action): navy with lagoon and coral light. */
   .band-dark {
     @apply relative isolate overflow-hidden rounded-card bg-night text-white;
+    background-image: linear-gradient(120deg, var(--color-night) 0%, #10405e 55%, #0a5d68 100%);
 
     &::before {
       content: "";
@@ -406,7 +490,8 @@
     }
 
     & .btn-primary {
-      @apply bg-white text-night hover:shadow-none hover:brightness-95;
+      @apply bg-white text-night shadow-none hover:brightness-95;
+      background-image: none;
     }
 
     & .btn-ghost {
@@ -441,7 +526,44 @@
   }
 }
 
+@keyframes blob-drift {
+  50% {
+    transform: translate3d(3rem, 2rem, 0) scale(1.08);
+  }
+}
+
+@keyframes wave-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .hero-blobs span {
+    animation: blob-drift 16s ease-in-out infinite;
+  }
+
+  .hero-blobs span:nth-child(2) {
+    animation-duration: 20s;
+    animation-direction: reverse;
+  }
+
+  .hero-blobs span:nth-child(3) {
+    animation-duration: 24s;
+  }
+
+  .hero-waves svg {
+    animation: wave-slide 26s linear infinite;
+  }
+
+  .hero-waves svg:nth-child(2) {
+    animation-duration: 18s;
+  }
+
+  .hero-waves svg:nth-child(3) {
+    animation-duration: 34s;
+  }
+
   .hero-tag {
     animation: hero-float 6s ease-in-out infinite;
   }

@@ -6,7 +6,9 @@
 <section id="hero" class="hero relative isolate overflow-hidden" data-hero data-hero-json="{{ hero_json }}">
   {# CSS glow is the fallback; capable devices get the Three.js particle wave on top. #}
   <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="hero-3d" data-hero-3d aria-hidden="true"></div>
+  {% include "components/hero_waves.html" %}
 
   <div class="container-site grid min-h-[85vh] items-center gap-16 py-20 {% if hero_preview %}lg:grid-cols-[1.05fr_1fr]{% endif %}">
     <div>
@@ -82,7 +84,9 @@
 
 {# --- Ready-made websites --- #}
 {% if featured_templates %}
-<section class="container-site section-mist mt-28">
+<div class="band-tint">
+  {% include "components/wave.html" with position="top" %}
+<section class="container-site">
   <div class="flex flex-wrap items-end justify-between gap-6">
     {% translate "Ready-made websites" as eyebrow %}{% translate "Launch fast with a ready-made site." as title %}{% translate "Pick a design for your industry and we'll customise it with your brand, content and domain." as intro %}
     {% include "components/section_heading.html" with eyebrow=eyebrow title=title intro=intro only %}
@@ -95,6 +99,8 @@
     {% endfor %}
   </div>
 </section>
+  {% include "components/wave.html" with position="bottom" %}
+</div>
 {% endif %}
 
 {# --- Services --- #}
@@ -111,7 +117,7 @@
         {% for service in group.services.all %}
         <li>
           <a href="{{ service.get_absolute_url }}" class="group flex items-center gap-4 py-4">
-            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-ink-800 text-lagoon">{% include "components/icon.html" with name=service.icon %}</span>
+            <span class="icon-tile size-11 {% cycle "" "is-warm" %}">{% include "components/icon.html" with name=service.icon %}</span>
             <span class="flex-1">
               <span class="block font-semibold group-hover:text-lagoon">{{ service.title }}</span>
               <span class="block text-sm text-ink-400">{{ service.summary }}</span>
@@ -134,7 +140,9 @@
 {% trust_promises "home" %}
 
 {% if packages %}
-<section class="container-site section-mist mt-28">
+<div class="band-tint">
+  {% include "components/wave.html" with position="top" %}
+<section class="container-site">
   <div class="flex flex-wrap items-end justify-between gap-6">
     {% translate "Packages" as eyebrow %}{% translate "Tell us about your project. Get a tailored quote." as title %}
     {% translate "Pick a starting point and answer a few quick questions. We reply with a fixed quote, then you start with a deposit and pay the balance at launch." as intro %}
@@ -146,6 +154,8 @@
     {% for package in packages %}{% cycle "0" "0.1" "0.2" as delay silent %}{% include "pricing/partials/package_card.html" %}{% endfor %}
   </div>
 </section>
+  {% include "components/wave.html" with position="bottom" %}
+</div>
 {% endif %}
 
 {% include "components/cta_band.html" %}

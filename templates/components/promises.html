@@ -7,7 +7,7 @@
   <ul class="mt-5 space-y-4">
     {% for promise in promises %}
     <li class="flex gap-3">
-      <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-lagoon/10 text-lagoon">{% include "components/icon.html" with name=promise.icon class="size-5" %}</span>
+      <span class="icon-tile size-9 rounded-lg {% cycle "" "is-warm" %}">{% include "components/icon.html" with name=promise.icon class="size-5" %}</span>
       <span>
         <span class="block font-semibold">{{ promise.title }}</span>
         <span class="block text-sm text-ink-400">{{ promise.text }}</span>
@@ -21,8 +21,8 @@
   {% include "components/section_heading.html" with eyebrow=eyebrow title=title intro=intro only %}
   <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     {% for promise in promises %}
-    <li data-reveal data-reveal-delay="{% cycle '0' '0.1' '0.2' %}" class="flex gap-4 rounded-card border border-ink-800 bg-ink-900 p-6">
-      <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-lagoon/10 text-lagoon">{% include "components/icon.html" with name=promise.icon %}</span>
+    <li data-reveal data-reveal-delay="{% cycle '0' '0.1' '0.2' %}" class="flex gap-4 rounded-card border border-ink-800 bg-ink-900 p-6 shadow-soft transition hover:-translate-y-1 hover:shadow-glow">
+      <span class="icon-tile size-11 {% cycle "" "is-warm" %}">{% include "components/icon.html" with name=promise.icon %}</span>
       <div>
         <h3 class="font-display text-lg font-bold">{{ promise.title }}</h3>
         <p class="mt-1 text-sm text-ink-300">{{ promise.text }}</p>
