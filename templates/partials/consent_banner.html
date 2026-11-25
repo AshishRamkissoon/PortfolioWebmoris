@@ -3,7 +3,7 @@
      class="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-card border border-ink-700 bg-ink-900/95 p-5 shadow-2xl backdrop-blur sm:right-auto sm:left-4">
   <p class="text-sm text-ink-200">
     {% url 'core:privacy' as privacy_url %}
-    {% blocktranslate trimmed %}We use analytics cookies to understand how visitors use our site. They're only set if you accept. <a href="{{ privacy_url }}" class="underline hover:text-neon-cyan">Learn more</a>.{% endblocktranslate %}
+    {% blocktranslate trimmed %}We use analytics cookies to understand how visitors use our site. They're only set if you accept. <a href="{{ privacy_url }}" class="underline hover:text-lagoon">Learn more</a>.{% endblocktranslate %}
   </p>
   <div class="mt-4 flex gap-3">
     <button type="button" class="btn-primary" @click="accept()">{% translate "Accept" %}</button>

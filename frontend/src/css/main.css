@@ -5,40 +5,48 @@
 @source "../../../apps";
 @source "../js";
 
-/* Design tokens — placeholders until the Webmoris brand assets arrive. */
+/* Design tokens: "Lagoon" light theme (placeholders until the Webmoris brand assets arrive).
+   The ink scale runs from the page background (950) to the strongest text (100), so
+   "bg-ink-950 text-ink-100" means warm white page, deep navy text. Text colours meet
+   WCAG AA (4.5:1) on white, warm white and mist; sea and coral are for decoration only. */
 @theme {
-  --color-ink-950: #05060a;
-  --color-ink-900: #0b0d14;
-  --color-ink-800: #161a26;
-  --color-ink-700: #232838;
-  --color-ink-400: #8b93a7;
-  --color-ink-300: #a3abbd;
-  --color-ink-200: #c9cfdc;
-  --color-ink-100: #eef0f6;
+  --color-ink-950: #fbfaf7; /* page background: warm white */
+  --color-ink-900: #ffffff; /* cards and panels */
+  --color-ink-800: #e3e9ed; /* borders, subtle fills */
+  --color-ink-700: #cbd5dc; /* stronger borders */
+  --color-ink-400: #5a6e81; /* muted text */
+  --color-ink-300: #4a5e72; /* body text */
+  --color-ink-200: #2c4053;
+  --color-ink-100: #0f2233; /* headings: deep navy */
 
-  --color-neon-cyan: #22e3ff;
-  --color-neon-violet: #8b5cf6;
-  --color-neon-pink: #f472b6;
+  --color-mist: #eef5f6; /* alternate section background */
+  --color-night: #0f2233; /* dark band */
+
+  --color-lagoon: #0a7580; /* main colour: buttons, links, focus */
+  --color-sea: #14a6b3; /* decoration: gradients, dots, glows */
+  --color-coral: #f0705a; /* decoration: accents, gradient end */
+  --color-coral-deep: #c4452e; /* coral for text: prices, labels, errors */
 
   --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 1.25rem;
-  --shadow-glow: 0 0 40px -8px rgb(34 227 255 / 0.45);
+  --shadow-glow: 0 12px 32px -12px rgb(10 117 128 / 0.55);
+  --shadow-soft: 0 18px 40px -28px rgb(15 34 51 / 0.45);
 }
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   ::selection {
-    background: var(--color-neon-cyan);
+    background: var(--color-lagoon);
     color: var(--color-ink-950);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-neon-cyan);
+    outline: 2px solid var(--color-lagoon);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -54,11 +62,11 @@
   }
 
   .eyebrow {
-    @apply text-sm font-semibold tracking-[0.2em] text-neon-cyan uppercase;
+    @apply text-sm font-semibold tracking-[0.2em] text-lagoon uppercase;
   }
 
   .text-gradient {
-    @apply bg-linear-to-r from-neon-cyan via-neon-violet to-neon-pink bg-clip-text text-transparent;
+    @apply bg-linear-to-r from-lagoon via-sea to-coral bg-clip-text text-transparent;
   }
 
   .glass {
@@ -66,11 +74,11 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-full bg-neon-cyan px-5 py-2.5 text-sm font-semibold text-ink-950 transition hover:shadow-glow hover:brightness-110;
+    @apply inline-flex items-center justify-center rounded-full bg-lagoon px-5 py-2.5 text-sm font-semibold text-ink-950 transition hover:shadow-glow hover:brightness-110;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center rounded-full border border-ink-700 px-5 py-2.5 text-sm font-semibold text-ink-100 transition hover:border-neon-cyan hover:text-neon-cyan;
+    @apply inline-flex items-center justify-center rounded-full border border-ink-700 px-5 py-2.5 text-sm font-semibold text-ink-100 transition hover:border-lagoon hover:text-lagoon;
   }
 
   .btn-lg {
@@ -81,7 +89,7 @@
     @apply text-sm font-medium text-ink-300 transition hover:text-ink-100;
 
     &[aria-current="page"] {
-      @apply text-neon-cyan;
+      @apply text-lagoon;
     }
   }
 
@@ -98,7 +106,7 @@
   }
 
   .skip-link {
-    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-neon-cyan focus:px-4 focus:py-2 focus:text-ink-950;
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-lagoon focus:px-4 focus:py-2 focus:text-ink-950;
   }
 
   .whatsapp-fab {
@@ -109,7 +117,7 @@
     @apply rounded-full border border-ink-700 px-4 py-2 text-sm font-semibold text-ink-300 transition hover:border-ink-400 hover:text-ink-100;
 
     &[aria-current="true"] {
-      @apply border-neon-cyan bg-neon-cyan text-ink-950;
+      @apply border-lagoon bg-lagoon text-ink-950;
     }
   }
 
@@ -142,20 +150,20 @@
     }
 
     &.is-available {
-      @apply bg-neon-cyan text-ink-950;
+      @apply bg-lagoon text-ink-950;
     }
 
     /* Template with a clickable live demo. */
     &.is-demo {
-      @apply border border-neon-cyan/70 bg-ink-950/85 text-neon-cyan;
+      @apply border border-lagoon/70 bg-ink-950/85 text-lagoon;
     }
 
     /* Work in progress: violet chip with a softly pulsing dot. */
     &.is-progress {
-      @apply inline-flex items-center gap-2 border border-neon-violet/60 bg-ink-950/85 text-ink-100;
+      @apply inline-flex items-center gap-2 border border-sea/60 bg-ink-950/85 text-ink-100;
 
       &::before {
-        @apply size-2 animate-pulse rounded-full bg-neon-violet motion-reduce:animate-none;
+        @apply size-2 animate-pulse rounded-full bg-sea motion-reduce:animate-none;
         content: "";
       }
     }
@@ -181,15 +189,15 @@
 
   /* --- Pricing --- */
   .package-card {
-    @apply relative flex h-full flex-col rounded-card border border-ink-800 bg-ink-900 p-8;
+    @apply relative flex h-full flex-col rounded-card border border-ink-800 bg-ink-900 p-8 shadow-soft;
 
     &.is-popular {
-      @apply border-neon-cyan shadow-glow;
+      @apply border-2 border-lagoon shadow-glow;
     }
   }
 
   .package-badge {
-    @apply absolute -top-3 left-8 rounded-full bg-neon-cyan px-3 py-1 text-xs font-bold tracking-wider text-ink-950 uppercase;
+    @apply absolute -top-3 left-8 rounded-full bg-coral-deep px-3 py-1 text-xs font-bold tracking-wider text-white uppercase;
   }
 
   .payment-option {
@@ -197,7 +205,7 @@
   }
 
   .payment-option-box {
-    @apply flex flex-col gap-1 rounded-xl border border-ink-700 p-4 transition peer-checked:border-neon-cyan peer-checked:bg-neon-cyan/10 peer-focus-visible:outline-2 peer-focus-visible:outline-neon-cyan hover:border-ink-400;
+    @apply flex flex-col gap-1 rounded-xl border border-ink-700 p-4 transition peer-checked:border-lagoon peer-checked:bg-lagoon/10 peer-focus-visible:outline-2 peer-focus-visible:outline-lagoon hover:border-ink-400;
   }
 
   /* Project brief: steps, choice cards and progress (steps only hide when JS runs). */
@@ -217,7 +225,7 @@
   }
 
   .brief-step-number {
-    @apply grid size-9 shrink-0 place-items-center rounded-full bg-neon-cyan/15 text-base text-neon-cyan;
+    @apply grid size-9 shrink-0 place-items-center rounded-full bg-lagoon/15 text-base text-lagoon;
   }
 
   .brief-choices {
@@ -228,7 +236,7 @@
     @apply h-1.5 overflow-hidden rounded-full bg-ink-800;
 
     & span {
-      @apply block h-full rounded-full bg-gradient-to-r from-neon-cyan to-neon-violet transition-[width] duration-500;
+      @apply block h-full rounded-full bg-gradient-to-r from-lagoon to-sea transition-[width] duration-500;
     }
   }
 
@@ -239,10 +247,10 @@
 
   .form-input,
   .form-select {
-    @apply w-full rounded-xl border border-ink-700 bg-ink-950 px-4 py-3 text-ink-100 transition placeholder:text-ink-400 focus:border-neon-cyan focus:outline-none;
+    @apply w-full rounded-xl border border-ink-700 bg-ink-950 px-4 py-3 text-ink-100 transition placeholder:text-ink-400 focus:border-lagoon focus:outline-none;
 
     &[aria-invalid="true"] {
-      @apply border-neon-pink;
+      @apply border-coral-deep;
     }
   }
 
@@ -255,11 +263,11 @@
   }
 
   .form-error {
-    @apply mt-2 text-sm font-semibold text-neon-pink;
+    @apply mt-2 text-sm font-semibold text-coral-deep;
   }
 
   .form-alert {
-    @apply mb-6 rounded-xl border border-neon-pink/40 bg-neon-pink/10 p-4 text-sm text-ink-100;
+    @apply mb-6 rounded-xl border border-coral-deep/40 bg-coral-deep/10 p-4 text-sm text-ink-100;
   }
 
   /* Honeypot: off-screen for people (and screen readers via aria-hidden), visible to bots. */
@@ -286,15 +294,15 @@
 
   /* Home hero business picker. */
   .hero-chip {
-    @apply inline-flex items-center gap-2 rounded-full border border-ink-700 bg-ink-900/70 px-4 py-2 text-sm text-ink-200 backdrop-blur transition hover:border-neon-cyan hover:text-ink-100;
+    @apply inline-flex items-center gap-2 rounded-full border border-ink-700 bg-ink-900/70 px-4 py-2 text-sm text-ink-200 backdrop-blur transition hover:border-lagoon hover:text-ink-100;
 
     &[aria-current="true"] {
-      @apply border-neon-cyan bg-neon-cyan font-semibold text-ink-950 shadow-glow;
+      @apply border-lagoon bg-lagoon font-semibold text-white shadow-glow;
     }
   }
 
   .hero-chip-dot {
-    @apply size-2 rounded-full bg-neon-cyan;
+    @apply size-2 rounded-full bg-lagoon;
 
     [aria-current="true"] > & {
       @apply bg-ink-950;
@@ -323,7 +331,7 @@
   }
 
   .hero-window {
-    @apply relative block overflow-hidden rounded-card border border-ink-700 bg-ink-900 shadow-2xl shadow-neon-violet/25 transition-colors hover:border-neon-cyan/60;
+    @apply relative block overflow-hidden rounded-card border border-ink-700 bg-ink-900 shadow-2xl shadow-night/30 transition-colors hover:border-lagoon/60;
   }
 
   .hero-window-bar {
@@ -350,7 +358,7 @@
     @apply pointer-events-none absolute z-10 hidden items-center gap-2 rounded-xl border border-ink-700 bg-ink-900/90 px-3.5 py-2.5 text-sm font-semibold whitespace-nowrap text-ink-100 shadow-xl backdrop-blur sm:flex;
 
     & svg {
-      @apply text-neon-cyan;
+      @apply text-lagoon;
     }
   }
 
@@ -367,14 +375,43 @@
   }
 
   .hero-demo-link {
-    @apply relative z-10 mt-4 inline-flex gap-1.5 rounded-xl border border-ink-700 bg-ink-900/90 px-4 py-2.5 text-sm font-semibold text-ink-100 transition hover:border-neon-cyan sm:absolute sm:bottom-0 sm:left-6 sm:mt-0;
+    @apply relative z-10 mt-4 inline-flex gap-1.5 rounded-xl border border-ink-700 bg-ink-900/90 px-4 py-2.5 text-sm font-semibold text-ink-100 transition hover:border-lagoon sm:absolute sm:bottom-0 sm:left-6 sm:mt-0;
   }
 
   .hero-glow {
     @apply pointer-events-none absolute inset-0 -z-10;
     background:
-      radial-gradient(40rem 30rem at 15% 20%, rgb(139 92 246 / 0.28), transparent 60%),
-      radial-gradient(35rem 25rem at 85% 70%, rgb(34 227 255 / 0.2), transparent 60%);
+      radial-gradient(40rem 30rem at 85% 10%, rgb(20 166 179 / 0.18), transparent 62%),
+      radial-gradient(32rem 24rem at 0% 65%, rgb(240 112 90 / 0.1), transparent 65%);
+  }
+
+  /* Full-width mist background behind a contained section (the section keeps its width). */
+  .section-mist {
+    @apply py-24;
+    background: var(--color-mist);
+    box-shadow: 0 0 0 100vmax var(--color-mist);
+    clip-path: inset(0 -100vmax);
+  }
+
+  /* The one dark band (final call to action): navy with lagoon and coral light. */
+  .band-dark {
+    @apply relative isolate overflow-hidden rounded-card bg-night text-white;
+
+    &::before {
+      content: "";
+      @apply pointer-events-none absolute inset-0 -z-10;
+      background:
+        radial-gradient(60% 90% at 12% 115%, rgb(20 166 179 / 0.55), transparent 70%),
+        radial-gradient(50% 80% at 92% 105%, rgb(240 112 90 / 0.4), transparent 70%);
+    }
+
+    & .btn-primary {
+      @apply bg-white text-night hover:shadow-none hover:brightness-95;
+    }
+
+    & .btn-ghost {
+      @apply border-white/35 text-white hover:border-white hover:text-white;
+    }
   }
 }
 

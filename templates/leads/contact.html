@@ -19,16 +19,16 @@
       <h2 class="meta-label">{% translate "Prefer to talk?" %}</h2>
       <ul class="mt-5 space-y-4">
         {% if site_settings.whatsapp_link %}
-        <li><a href="{{ site_settings.whatsapp_link }}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 font-semibold hover:text-neon-cyan" data-track="whatsapp_click">
+        <li><a href="{{ site_settings.whatsapp_link }}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 font-semibold hover:text-lagoon" data-track="whatsapp_click">
           <span class="grid size-10 place-items-center rounded-xl bg-[#25d366] text-white" aria-hidden="true">{% include "components/icon.html" with name="chat" class="size-5" %}</span>{% translate "Chat on WhatsApp" %}</a></li>
         {% endif %}
         {% if site_settings.contact_email %}
-        <li><a href="mailto:{{ site_settings.contact_email }}" class="flex items-center gap-3 font-semibold hover:text-neon-cyan">
-          <span class="grid size-10 place-items-center rounded-xl bg-ink-800 text-neon-cyan" aria-hidden="true">@</span>{{ site_settings.contact_email }}</a></li>
+        <li><a href="mailto:{{ site_settings.contact_email }}" class="flex items-center gap-3 font-semibold hover:text-lagoon">
+          <span class="grid size-10 place-items-center rounded-xl bg-ink-800 text-lagoon" aria-hidden="true">@</span>{{ site_settings.contact_email }}</a></li>
         {% endif %}
         {% if site_settings.contact_phone %}
-        <li><a href="tel:{{ site_settings.contact_phone|cut:' ' }}" class="flex items-center gap-3 font-semibold hover:text-neon-cyan">
-          <span class="grid size-10 place-items-center rounded-xl bg-ink-800 text-neon-cyan" aria-hidden="true">☎</span>{{ site_settings.contact_phone }}</a></li>
+        <li><a href="tel:{{ site_settings.contact_phone|cut:' ' }}" class="flex items-center gap-3 font-semibold hover:text-lagoon">
+          <span class="grid size-10 place-items-center rounded-xl bg-ink-800 text-lagoon" aria-hidden="true">☎</span>{{ site_settings.contact_phone }}</a></li>
         {% endif %}
         {% if site_settings.address %}<li class="text-ink-300">{{ site_settings.address }}</li>{% endif %}
       </ul>
@@ -39,7 +39,7 @@
       <h2 class="meta-label px-8 pt-8">{% translate "Book a free discovery call" %}</h2>
       <iframe src="{{ booking_url }}" title="{% translate 'Book a call' %}" loading="lazy"
               class="mt-4 h-[640px] w-full bg-ink-900" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <p class="px-8 pb-6 text-sm text-ink-400"><a href="{{ site_settings.calendly_url }}" target="_blank" rel="noopener noreferrer" class="underline hover:text-neon-cyan">{% translate "Open the booking page in a new tab" %}</a></p>
+      <p class="px-8 pb-6 text-sm text-ink-400"><a href="{{ site_settings.calendly_url }}" target="_blank" rel="noopener noreferrer" class="underline hover:text-lagoon">{% translate "Open the booking page in a new tab" %}</a></p>
     </div>
     {% endif %}{% endwith %}
 

@@ -12,7 +12,7 @@
 {% block content %}
 <article>
   <header class="container-site pt-20 sm:pt-28">
-    <a href="{% url 'readymade:list' %}" class="text-sm font-semibold text-ink-400 hover:text-neon-cyan">&larr; {% translate "All ready-made websites" %}</a>
+    <a href="{% url 'readymade:list' %}" class="text-sm font-semibold text-ink-400 hover:text-lagoon">&larr; {% translate "All ready-made websites" %}</a>
     <div data-reveal class="mt-8 flex flex-wrap items-center gap-3">
       <p class="eyebrow">{{ template.industry.name }}</p>
       <span class="status-badge static {% if template.is_available %}is-available{% endif %}">{{ template.get_status_display }}</span>
@@ -34,7 +34,7 @@
              @click.self="close()" @keydown.escape.window="close()" @keydown.tab="trap($event)">
           <div class="relative my-8 w-full max-w-2xl rounded-card border border-ink-800 bg-ink-900 p-6 sm:p-10">
             <button type="button" x-ref="closeButton" @click="close()"
-                    class="absolute top-4 right-4 rounded-full px-3 py-1 text-sm font-semibold text-ink-300 hover:text-neon-cyan">{% translate "Close" %} &times;</button>
+                    class="absolute top-4 right-4 rounded-full px-3 py-1 text-sm font-semibold text-ink-300 hover:text-lagoon">{% translate "Close" %} &times;</button>
             <h2 id="inquiry-title" class="pr-20 font-display text-3xl font-bold">{% blocktranslate with name=template.name %}Enquire about {{ name }}{% endblocktranslate %}</h2>
             <div id="inquiry-dialog-body" class="mt-6"><p class="text-ink-400">{% translate "Loading…" %}</p></div>
           </div>
@@ -42,7 +42,7 @@
       </template>
       {% if template.demo_url %}<a href="{{ template.demo_url }}" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-lg">{% translate "View live demo" %} &nearr;</a>{% endif %}
       {% if template.starting_price is not None %}<p class="text-lg text-ink-200">{% include "readymade/partials/price.html" %}</p>
-      {% else %}<a href="{{ inquiry_url }}?ask=price" class="font-semibold text-neon-cyan underline-offset-4 hover:underline"
+      {% else %}<a href="{{ inquiry_url }}?ask=price" class="font-semibold text-lagoon underline-offset-4 hover:underline"
                    hx-get="{{ inquiry_url }}?ask=price" hx-target="#inquiry-dialog-body" hx-swap="innerHTML"
                    @click="openDialog()">{% translate "Ask for the price" %} &rarr;</a>{% endif %}
     </div>
@@ -59,7 +59,7 @@
       {% with items=template.features|lines %}{% if items %}
       <section data-reveal class="rounded-card border border-ink-800 bg-ink-900 p-8">
         <h2 class="meta-label">{% translate "Included features" %}</h2>
-        <ul class="mt-5 space-y-3">{% for item in items %}<li class="flex gap-3"><span class="text-neon-cyan" aria-hidden="true">✓</span><span>{{ item }}</span></li>{% endfor %}</ul>
+        <ul class="mt-5 space-y-3">{% for item in items %}<li class="flex gap-3"><span class="text-lagoon" aria-hidden="true">✓</span><span>{{ item }}</span></li>{% endfor %}</ul>
       </section>
       {% endif %}{% endwith %}
       {% with items=template.pages|lines %}{% if items %}

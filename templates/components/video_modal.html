@@ -5,7 +5,7 @@
      role="dialog" aria-modal="true" :aria-label="title" @click.self="close()" @keydown.escape.window="close()" @keydown.tab="trap($event)">
   <div class="relative w-full max-w-5xl">
     <button type="button" x-ref="closeButton" @click="close()"
-            class="absolute -top-12 right-0 rounded-full px-3 py-1 text-sm font-semibold text-ink-100 hover:text-neon-cyan">
+            class="absolute -top-12 right-0 rounded-full px-3 py-1 text-sm font-semibold text-ink-100 hover:text-lagoon">
       {% translate "Close" %} &times;
     </button>
     {# The player (iframe / video) is created by the videoModal component from an allow-list. #}

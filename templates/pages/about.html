@@ -53,9 +53,9 @@
         <div class="grid aspect-square w-full place-items-center rounded-card border border-ink-800 bg-linear-to-br from-ink-800 to-ink-900 font-display text-6xl font-bold text-ink-400" aria-hidden="true">{{ member.initials }}</div>
       {% endif %}
       <h3 class="mt-5 font-display text-xl font-bold">{{ member.name }}</h3>
-      <p class="text-neon-cyan">{{ member.role }}</p>
+      <p class="text-lagoon">{{ member.role }}</p>
       {% if member.bio %}<p class="mt-2 text-ink-300">{{ member.bio }}</p>{% endif %}
-      {% if member.linkedin_url %}<a href="{{ member.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm font-semibold text-ink-300 hover:text-neon-cyan">LinkedIn &nearr;</a>{% endif %}
+      {% if member.linkedin_url %}<a href="{{ member.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm font-semibold text-ink-300 hover:text-lagoon">LinkedIn &nearr;</a>{% endif %}
     </li>
     {% endfor %}
   </ul>

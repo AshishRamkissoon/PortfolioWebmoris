@@ -11,11 +11,11 @@
     {% if package.is_monthly %}<span class="text-ink-400">{% translate "/ month" %}</span>{% endif %}
   </p>
   {% else %}
-  <p class="mt-6 text-sm font-semibold text-neon-cyan">{% if package.is_monthly %}{% translate "Monthly plan, tailored to your site" %}{% else %}{% translate "Fixed quote, tailored to your project" %}{% endif %}</p>
+  <p class="mt-6 text-sm font-semibold text-lagoon">{% if package.is_monthly %}{% translate "Monthly plan, tailored to your site" %}{% else %}{% translate "Fixed quote, tailored to your project" %}{% endif %}</p>
   {% endif %}
   {% with items=package.features|lines %}{% if items %}
   <ul class="mt-6 flex-1 space-y-3">
-    {% for item in items %}<li class="flex gap-3"><span class="text-neon-cyan" aria-hidden="true">✓</span><span>{{ item }}</span></li>{% endfor %}
+    {% for item in items %}<li class="flex gap-3"><span class="text-lagoon" aria-hidden="true">✓</span><span>{{ item }}</span></li>{% endfor %}
   </ul>
   {% endif %}{% endwith %}
   <div class="mt-8">

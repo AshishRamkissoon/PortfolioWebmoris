@@ -51,7 +51,7 @@
       <p class="form-label mt-6">{% translate "Features (tick all that apply)" %}</p>
       <div class="brief-choices">
         {% for choice in form.features %}
-          <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-ink-700 p-4 transition hover:border-ink-400 has-[:checked]:border-neon-cyan has-[:checked]:bg-neon-cyan/10">{{ choice.tag }}<span>{{ choice.choice_label }}</span></label>
+          <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-ink-700 p-4 transition hover:border-ink-400 has-[:checked]:border-lagoon has-[:checked]:bg-lagoon/10">{{ choice.tag }}<span>{{ choice.choice_label }}</span></label>
         {% endfor %}
       </div>
     </fieldset>
@@ -63,7 +63,7 @@
         {% include "components/form_field.html" with field=form.starting_template %}
         <p class="-mt-4 text-sm text-ink-400">
           {% url 'readymade:list' as demos_url %}
-          {% blocktranslate trimmed %}See them on the <a href="{{ demos_url }}" target="_blank" class="underline hover:text-neon-cyan">ready-made websites page</a>. We'll adapt it to your brand.{% endblocktranslate %}
+          {% blocktranslate trimmed %}See them on the <a href="{{ demos_url }}" target="_blank" class="underline hover:text-lagoon">ready-made websites page</a>. We'll adapt it to your brand.{% endblocktranslate %}
         </p>
         {% include "components/form_field.html" with field=form.inspiration %}
         {% include "components/form_field.html" with field=form.attachment %}
@@ -91,7 +91,7 @@
       {% include "components/form_spam_fields.html" %}
       <p class="mt-6 max-w-md text-sm text-ink-400">
         {% url 'core:privacy' as privacy_url %}
-        {% blocktranslate trimmed %}We only use your details to reply to your enquiry. See our <a href="{{ privacy_url }}" class="underline hover:text-neon-cyan">privacy policy</a>.{% endblocktranslate %}
+        {% blocktranslate trimmed %}We only use your details to reply to your enquiry. See our <a href="{{ privacy_url }}" class="underline hover:text-lagoon">privacy policy</a>.{% endblocktranslate %}
       </p>
     </fieldset>
 

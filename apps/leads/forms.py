@@ -69,7 +69,7 @@ class QuoteRequestForm(SpamProtectedForm):
         self.fields["message"].required = False
         # Radio and checkbox choices are styled as cards in the template.
         self.fields["project_type"].widget.attrs["class"] = "sr-only peer"
-        self.fields["features"].widget.attrs["class"] = "size-5 shrink-0 accent-neon-cyan"
+        self.fields["features"].widget.attrs["class"] = "size-5 shrink-0 accent-lagoon"
         self.fields["project_type"].choices = list(self.fields["project_type"].choices)[1:]
         for name in ("budget", "timeline", "pages"):
             self.fields[name].choices = [("", _("Choose…"))] + list(self.fields[name].choices)[1:]

@@ -359,3 +359,10 @@ def test_site_settings_admin_shows_the_new_controls(admin_client):
         'name="faq_title_en"',
     ]:
         assert text in content, text
+
+
+def test_lagoon_light_theme(client):
+    content = client.get("/en/").content.decode()
+    assert '<meta name="theme-color" content="#fbfaf7">' in content
+    assert "band-dark" in content  # the one dark call-to-action band
+    assert "neon-" not in content  # old dark-theme colour names are gone

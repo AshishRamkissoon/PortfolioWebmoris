@@ -49,11 +49,11 @@
 
       {% if hero_director %}
       {# A real face next to the call to action: who the visitor will deal with. #}
-      <a href="{% url 'core:about' %}#team" data-reveal data-reveal-delay="0.4" class="group mt-8 inline-flex items-center gap-3.5 rounded-full border border-ink-800 bg-ink-900/60 py-1.5 pl-1.5 pr-5 transition hover:border-neon-cyan/50">
-        <img src="{{ hero_director.photo_thumb.url }}" alt="{{ hero_director.name }}" width="56" height="56" class="size-14 rounded-full object-cover ring-2 ring-neon-cyan/40">
+      <a href="{% url 'core:about' %}#team" data-reveal data-reveal-delay="0.4" class="group mt-8 inline-flex items-center gap-3.5 rounded-full border border-ink-800 bg-ink-900/60 py-1.5 pl-1.5 pr-5 transition hover:border-lagoon/50">
+        <img src="{{ hero_director.photo_thumb.url }}" alt="{{ hero_director.name }}" width="56" height="56" class="size-14 rounded-full object-cover ring-2 ring-lagoon/40">
         <span class="min-w-0">
           <span class="block font-display font-semibold text-ink-100">{{ hero_director.name }}</span>
-          <span class="block text-sm text-ink-400">{{ hero_director.role }} · <span class="text-neon-cyan group-hover:underline">{{ hero_text.badge }}</span></span>
+          <span class="block text-sm text-ink-400">{{ hero_director.role }} · <span class="text-lagoon group-hover:underline">{{ hero_text.badge }}</span></span>
         </span>
       </a>
       {% endif %}
@@ -71,7 +71,7 @@
       <p class="hero-tag hero-tag-2" aria-hidden="true">{% include "components/icon.html" with name="check" class="size-4" %}<span data-hero-tag>{% if hero_selected %}{{ features.1 }}{% else %}{{ defaults.1 }}{% endif %}</span></p>
       <p class="hero-tag hero-tag-3" aria-hidden="true">{% include "components/icon.html" with name="check" class="size-4" %}<span data-hero-tag>{% if hero_selected %}{{ features.2 }}{% else %}{{ defaults.2 }}{% endif %}</span></p>
       {% endwith %}
-      <a href="{{ hero_preview.demo_url }}" class="hero-demo-link" data-hero-demo-link><span>{% translate "Ready-made demo" %}</span><span aria-hidden="true">·</span><span class="text-neon-cyan">{% translate "Live preview" %} &rarr;</span></a>
+      <a href="{{ hero_preview.demo_url }}" class="hero-demo-link" data-hero-demo-link><span>{% translate "Ready-made demo" %}</span><span aria-hidden="true">·</span><span class="text-lagoon">{% translate "Live preview" %} &rarr;</span></a>
     </div>
     {% endif %}
   </div>
@@ -82,7 +82,7 @@
 
 {# --- Ready-made websites --- #}
 {% if featured_templates %}
-<section class="container-site mt-28">
+<section class="container-site section-mist mt-28">
   <div class="flex flex-wrap items-end justify-between gap-6">
     {% translate "Ready-made websites" as eyebrow %}{% translate "Launch fast with a ready-made site." as title %}{% translate "Pick a design for your industry and we'll customise it with your brand, content and domain." as intro %}
     {% include "components/section_heading.html" with eyebrow=eyebrow title=title intro=intro only %}
@@ -111,12 +111,12 @@
         {% for service in group.services.all %}
         <li>
           <a href="{{ service.get_absolute_url }}" class="group flex items-center gap-4 py-4">
-            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-ink-800 text-neon-cyan">{% include "components/icon.html" with name=service.icon %}</span>
+            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-ink-800 text-lagoon">{% include "components/icon.html" with name=service.icon %}</span>
             <span class="flex-1">
-              <span class="block font-semibold group-hover:text-neon-cyan">{{ service.title }}</span>
+              <span class="block font-semibold group-hover:text-lagoon">{{ service.title }}</span>
               <span class="block text-sm text-ink-400">{{ service.summary }}</span>
             </span>
-            <span aria-hidden="true" class="text-ink-400 transition group-hover:translate-x-1 group-hover:text-neon-cyan">&rarr;</span>
+            <span aria-hidden="true" class="text-ink-400 transition group-hover:translate-x-1 group-hover:text-lagoon">&rarr;</span>
           </a>
         </li>
         {% endfor %}
@@ -134,7 +134,7 @@
 {% trust_promises "home" %}
 
 {% if packages %}
-<section class="container-site mt-28">
+<section class="container-site section-mist mt-28">
   <div class="flex flex-wrap items-end justify-between gap-6">
     {% translate "Packages" as eyebrow %}{% translate "Tell us about your project. Get a tailored quote." as title %}
     {% translate "Pick a starting point and answer a few quick questions. We reply with a fixed quote, then you start with a deposit and pay the balance at launch." as intro %}

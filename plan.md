@@ -542,6 +542,22 @@ Same as Phase 10: all pages work on mobile and desktop with no console errors; f
 
 ---
 
+## Phase 18 — "Lagoon" Light Theme
+
+**Goal:** switch the whole site from the dark neon look to a light, harmonious "Lagoon" theme that suits Mauritian businesses and lets the colourful demos stand out.
+
+**Decision** (owner, 2026-11-25): approved the Lagoon mock-up (`docs/lagoon-mockup-*.png`) — warm white, deep navy text, lagoon teal, sunset coral, one dark band; "proceed with the change, I will suggest later".
+
+### Tasks
+- New colour tokens (warm white, navy, lagoon, sea, coral, mist, night); text colours meet WCAG AA.
+- Mist sections on Home, dark navy call-to-action band, coral offer box and "Recommended" tag, coral logo dot.
+- 3D hero wave recoloured for a light page; browser theme colour, error page and emails updated.
+
+### Exit criteria
+- Every page reads well in English and French on desktop and phone; tests and ruff pass.
+
+---
+
 ## Future Phases (post-v1, from requirements §11)
 - AI chatbot on the Webmoris site (lead capture).
 - Testimonials, client logo strip and Google reviews. **Recommended first**, because they help most with trust.

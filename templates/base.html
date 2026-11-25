@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ site_settings.seo_title|default:site_settings.site_name }}{% endblock %}</title>
   <meta name="description" content="{% block meta_description %}{{ site_settings.seo_description }}{% endblock %}">
-  <meta name="theme-color" content="#05060a">
+  <meta name="theme-color" content="#fbfaf7">
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
   {# Canonical and alternates ignore query strings (filters, pagination). #}
   <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">

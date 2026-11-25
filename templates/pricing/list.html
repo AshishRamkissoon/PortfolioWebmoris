@@ -14,7 +14,7 @@
   <ol class="mt-10 grid gap-4 sm:grid-cols-3">
     {% for step in steps %}
       <li data-reveal data-reveal-delay="{% cycle '0' '0.1' '0.2' %}" class="rounded-card border border-ink-800 bg-ink-900 p-5">
-        <p class="font-display text-sm font-bold text-neon-cyan">0{{ forloop.counter }}</p>
+        <p class="font-display text-sm font-bold text-lagoon">0{{ forloop.counter }}</p>
         <p class="mt-2 font-semibold">{{ step.0 }}</p>
         <p class="mt-1 text-sm text-ink-400">{{ step.1 }}</p>
       </li>
@@ -49,7 +49,7 @@
 {% endif %}
 
 <section class="container-site mt-16">
-  <p data-reveal class="text-center text-sm text-ink-400">{% translate "Prices in MUR. Every quote is fixed before we start. Pay by PayPal, MCB Juice or bank transfer. Need something different?" %} <a href="{% url 'leads:contact' %}" class="underline hover:text-neon-cyan">{% translate "Tell us what you need" %}</a>.</p>
+  <p data-reveal class="text-center text-sm text-ink-400">{% translate "Prices in MUR. Every quote is fixed before we start. Pay by PayPal, MCB Juice or bank transfer. Need something different?" %} <a href="{% url 'leads:contact' %}" class="underline hover:text-lagoon">{% translate "Tell us what you need" %}</a>.</p>
 </section>
 
 {% trust_promises "pricing" %}

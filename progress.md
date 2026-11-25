@@ -28,6 +28,7 @@
 | 15 | Demo Conversion Tour ("See why it converts") | ✅ Completed | 2026-11-09 | 2026-11-09 | 2026-11-09 |
 | 16 | Clear Promises and FAQ | ✅ Completed | 2026-11-23 | 2026-11-23 | 2026-11-24 |
 | 17 | Admin Controls for Home, Promises and FAQ | ✅ Completed | 2026-11-24 | 2026-11-24 | 2026-11-24 |
+| 18 | "Lagoon" Light Theme | 🔵 Awaiting approval | 2026-11-25 | 2026-11-25 | |
 
 ## Open Decisions / Blockers
 - [ ] Brand assets needed: logo, colours and fonts. Placeholder design tokens are in `frontend/src/css/main.css`.
@@ -48,6 +49,11 @@
 
 ## Activity Log
 <!-- Newest entry first. Format: YYYY-MM-DD — Phase N — event — short note -->
+- 2026-11-25 — Phase 18 — Ready for review — "Lagoon" light theme (branch `phase/18-lagoon-theme`).
+  - **Colours** (tokens in `frontend/src/css/main.css`): warm white page, white cards with soft shadows, deep navy text, lagoon teal for buttons and links, sea and coral for decoration, deeper coral for prices/labels/errors. Class names renamed: `neon-cyan` → `lagoon`, `neon-violet` → `sea`, `neon-pink` → `coral-deep`. Text colours checked for WCAG AA contrast.
+  - **Look:** mist background on Home's ready-made and packages sections; the call-to-action band is the one dark (navy) section; coral "Limited offer" box, coral "Recommended" tag, coral logo dot; teal promise icons; softer 3D dot wave in teal and coral; browser bar colour, error page and customer emails in the new colours.
+  - **How to test:** browse Home, Pricing, Contact, Portfolio and a project, Ready-made and a template, Services, About in `/en/` and `/fr/`, on desktop and phone. All tests pass; ruff clean. Owner will suggest adjustments later.
+- 2026-11-25 — Phase 18 — Started — Light "Lagoon" theme (owner approved the mock-up).
 - 2026-11-24 — Phase 17 — Approved by owner ("merge it") — merged into `main` and pushed.
 - 2026-11-24 — Phase 17 — Ready for review — Admin controls (branch `phase/17-admin-controls`). New groups in admin → Site settings:
   - **Home hero:** eyebrow, headline + coloured end, business picker label, main button text, 3 preview tags (one per line). EN/FR tabs; blank = today's wording, already in French.

@@ -1,10 +1,9 @@
 {% load i18n core_tags %}
 {# Usage: {% include "components/cta_band.html" with heading=... text=... quote_url=... %} (all optional) #}
 <section class="container-site mt-28">
-  <div data-reveal class="relative isolate overflow-hidden rounded-card border border-ink-800 bg-ink-900 px-8 py-16 text-center sm:px-16">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <h2 class="font-display text-4xl font-bold sm:text-5xl">{{ heading|default:_("Ready to grow your business online?") }}</h2>
-    <p class="mx-auto mt-4 max-w-xl text-lg text-ink-300">{{ text|default:_("Tell us about your project and we'll get back to you with a tailored quote.") }}</p>
+  <div data-reveal class="band-dark px-8 py-16 text-center sm:px-16">
+    <h2 class="font-display text-4xl font-bold text-white sm:text-5xl">{{ heading|default:_("Ready to grow your business online?") }}</h2>
+    <p class="mx-auto mt-4 max-w-xl text-lg text-white/75">{{ text|default:_("Tell us about your project and we'll get back to you with a tailored quote.") }}</p>
     <div class="mt-8 flex flex-wrap justify-center gap-4">
       {% url 'leads:contact' as contact_url %}
       <a href="{{ quote_url|default:contact_url }}" class="btn-primary btn-lg" data-magnetic>{% translate "Get a Quote" %}</a>

@@ -4,10 +4,10 @@
  * Rendering pauses when the hero is off-screen or the tab is hidden.
  */
 import {
-  AdditiveBlending,
   BufferAttribute,
   BufferGeometry,
   Color,
+  NormalBlending,
   PerspectiveCamera,
   Points,
   Scene,
@@ -44,16 +44,17 @@ const vertexShader = /* glsl */ `
 `;
 
 const fragmentShader = /* glsl */ `
-  uniform vec3 uCyan;
-  uniform vec3 uViolet;
+  uniform vec3 uSea;
+  uniform vec3 uCoral;
   varying float vMix;
   varying float vHeight;
 
   void main() {
     float r = length(gl_PointCoord - 0.5);
     if (r > 0.5) discard;
-    vec3 color = mix(uViolet, uCyan, vMix);
-    float alpha = smoothstep(0.5, 0.0, r) * (0.35 + clamp(vHeight, 0.0, 1.0) * 0.6);
+    vec3 color = mix(uCoral, uSea, vMix);
+    // Normal blending on a light page: softer alpha so the wave stays in the background.
+    float alpha = smoothstep(0.5, 0.0, r) * (0.14 + clamp(vHeight, 0.0, 1.0) * 0.3);
     gl_FragColor = vec4(color, alpha);
   }
 `;
@@ -86,8 +87,8 @@ export function initHero3D(container) {
   const uniforms = {
     uTime: { value: 0 },
     uPointer: { value: [0, 0] },
-    uCyan: { value: new Color("#22e3ff") },
-    uViolet: { value: new Color("#8b5cf6") },
+    uSea: { value: new Color("#14a6b3") },
+    uCoral: { value: new Color("#f0705a") },
   };
   const material = new ShaderMaterial({
     uniforms,
@@ -95,7 +96,7 @@ export function initHero3D(container) {
     fragmentShader,
     transparent: true,
     depthWrite: false,
-    blending: AdditiveBlending,
+    blending: NormalBlending,
   });
   scene.add(new Points(geometry, material));
 
