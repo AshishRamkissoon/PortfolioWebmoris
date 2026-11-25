@@ -1,4 +1,4 @@
-{% load i18n %}{% with url=template.get_absolute_url %}
+{% load i18n core_tags %}{% with url=template.get_absolute_url %}
 <article data-reveal data-reveal-delay="{{ delay|default:'0' }}"
          data-tilt class="group relative flex flex-col overflow-hidden rounded-card border border-ink-800 bg-ink-900 shadow-soft transition-shadow hover:shadow-glow">
   <a href="{{ url }}" tabindex="-1" aria-hidden="true" class="relative block aspect-[4/3] overflow-hidden">
@@ -16,7 +16,14 @@
     <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
       {% if template.starting_price is not None %}<p class="text-ink-200">{% include "readymade/partials/price.html" %}</p>
       {% else %}<a href="{% url 'leads:template_inquiry' template.slug %}?ask=price" class="text-sm font-semibold text-lagoon underline-offset-4 hover:underline">{% translate "Ask for the price" %} &rarr;</a>{% endif %}
-      <div class="ml-auto flex gap-2">
+      <div class="ml-auto flex items-center gap-2">
+        {% blocktranslate with name=template.name asvar wa_message %}Hi Webmoris! I'm interested in the {{ name }} website.{% endblocktranslate %}
+        {% whatsapp_url wa_message as wa_link %}{% if wa_link %}
+        <a href="{{ wa_link }}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click"
+           class="grid size-10 shrink-0 place-items-center rounded-full bg-[#25d366] text-white shadow-[0_8px_20px_-8px_rgb(37_211_102/0.8)] transition hover:-translate-y-0.5 hover:brightness-105"
+           aria-label="{% blocktranslate with name=template.name %}Ask about {{ name }} on WhatsApp{% endblocktranslate %}"
+           title="{% translate 'WhatsApp' %}">{% include "components/whatsapp_icon.html" with class="size-5" %}</a>
+        {% endif %}
         {% if template.demo_url %}<a href="{{ template.demo_url }}" target="_blank" rel="noopener noreferrer" class="btn-ghost">{% translate "Live demo" %}</a>{% endif %}
         <a href="{{ url }}" class="btn-primary">{% translate "Details" %}</a>
       </div>

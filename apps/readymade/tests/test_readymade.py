@@ -213,3 +213,29 @@ def test_demo_badge_api_hides_unpublished_templates(client):
     )
     assert client.get(f"/api/demo-badge/{template.slug}/").status_code == 404
     assert client.post(f"/api/demo-badge/{template.slug}/").status_code in (403, 405)
+
+
+def test_card_has_whatsapp_button_about_that_website(client, industry):
+    from urllib.parse import unquote
+
+    from apps.core.models import SiteSettings
+
+    make_template(industry, name="Bistro", slug="bistro")
+    assert "Ask about Bistro on WhatsApp" not in client.get(LIST).content.decode()
+
+    site_settings = SiteSettings.load()
+    site_settings.whatsapp_number = "23050000000"
+    site_settings.save()
+    content = unquote(client.get(LIST).content.decode())
+    assert "Ask about Bistro on WhatsApp" in content
+    assert "https://wa.me/23050000000?text=Hi Webmoris" in content
+    assert "interested in the Bistro website" in content
+    assert 'rel="noopener noreferrer"' in content
+    french = unquote(client.get("/fr/ready-made-websites/").content.decode())
+    assert "Bonjour Webmoris ! Le site Bistro m" in french
+    assert "Demander des infos sur Bistro par WhatsApp" in french
+
+
+def test_status_badge_is_translated(client, industry):
+    make_template(industry, name="Bistro", slug="bistro")
+    assert "Disponible" in client.get("/fr/ready-made-websites/").content.decode()

@@ -366,3 +366,10 @@ def test_lagoon_light_theme(client):
     assert '<meta name="theme-color" content="#fbfaf7">' in content
     assert "band-dark" in content  # the one dark call-to-action band
     assert "neon-" not in content  # old dark-theme colour names are gone
+
+
+def test_french_sentences_with_links_are_translated(client):
+    # Their msgids contain CSS class names: renaming a class must not drop the translation.
+    content = client.get("/fr/contact/").content.decode()
+    assert "Nous utilisons vos coordonnées uniquement pour répondre" in content
+    assert "We only use your details" not in content

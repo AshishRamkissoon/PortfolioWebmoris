@@ -49,6 +49,7 @@
 
 ## Activity Log
 <!-- Newest entry first. Format: YYYY-MM-DD — Phase N — event — short note -->
+- 2026-11-25 — Phase 18 — Owner change — WhatsApp button on every ready-made website card (green round button next to Live demo / Details), opening WhatsApp with a message about that website (EN/FR), using the Site settings number; hidden when no number is set. Also fixed: 4 French sentences with links had fallen back to English after the colour-class rename (privacy note, cookie banner, checkout terms, demos note) — restored, with a test; "Available" / "Coming soon" badges now translated (Disponible / Bientôt disponible).
 - 2026-11-25 — Phase 18 — Owner change — Top menu bar black (#0a0e13): white links and logo (coral dot), current page bright teal with gradient underline, white EN/FR pill, black mobile menu panel; "Get a Quote" keeps its gradient.
 - 2026-11-25 — Phase 18 — Owner change — "The colour should stand out a bit more" (whole site): more saturated teal (#00717d), ocean blue (#0067b8), sea, coral and sun; stronger page glow, hero blobs and waves; more colourful gradient bands; navy-to-blue-to-teal call-to-action band; gradient accent line on process and promise cards; tinted gradient footer. Text colours still pass WCAG AA.
 - 2026-11-25 — Phase 18 — Owner change — Top menu links black and bold so the menu stands out; the current page is teal with a gradient underline (desktop and phone menu).
