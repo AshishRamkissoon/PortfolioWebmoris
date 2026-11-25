@@ -19,21 +19,21 @@
   --color-ink-200: #2c4053;
   --color-ink-100: #0f2233; /* headings: deep navy */
 
-  --color-mist: #eef5f6; /* alternate section background */
+  --color-mist: #e2f5f6; /* alternate section background */
   --color-night: #0f2233; /* dark band */
 
-  --color-lagoon: #0a7580; /* main colour: buttons, links, focus */
-  --color-sea: #14a6b3; /* decoration: gradients, dots, glows */
-  --color-coral: #f0705a; /* decoration: accents, gradient end */
-  --color-coral-deep: #c4452e; /* coral for text: prices, labels, errors */
-  --color-sun: #f7b538; /* decoration: warm highlights */
-  --color-ocean: #0f5f8c; /* deep blue end of gradients (white text passes AA) */
+  --color-lagoon: #00717d; /* main colour: buttons, links, focus */
+  --color-sea: #00b8c8; /* decoration: gradients, dots, glows */
+  --color-coral: #ff6a48; /* decoration: accents, gradient end */
+  --color-coral-deep: #c93a1f; /* coral for text: prices, labels, errors */
+  --color-sun: #ffb020; /* decoration: warm highlights */
+  --color-ocean: #0067b8; /* deep blue end of gradients (white text passes AA) */
 
   --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 1.25rem;
-  --shadow-glow: 0 12px 32px -12px rgb(10 117 128 / 0.55);
+  --shadow-glow: 0 14px 34px -12px rgb(0 113 125 / 0.6);
   --shadow-soft: 0 18px 40px -28px rgb(15 34 51 / 0.45);
 }
 
@@ -407,14 +407,14 @@
   /* Tinted full-width band with SVG wave edges (components/wave.html), e.g. Home sections. */
   .band-tint {
     @apply relative isolate mt-16 overflow-hidden py-36;
-    background: linear-gradient(160deg, #dff2f3 0%, #eef6f2 48%, #fde9e0 100%);
+    background: linear-gradient(160deg, #c8eff2 0%, #e4f6ef 45%, #ffe1d4 100%);
 
     &::before {
       content: "";
       @apply pointer-events-none absolute inset-0 -z-10;
       background:
-        radial-gradient(36rem 26rem at 92% 18%, rgb(20 166 179 / 0.22), transparent 65%),
-        radial-gradient(30rem 22rem at 4% 85%, rgb(247 181 56 / 0.2), transparent 65%);
+        radial-gradient(36rem 26rem at 92% 18%, rgb(0 184 200 / 0.32), transparent 65%),
+        radial-gradient(30rem 22rem at 4% 85%, rgb(255 176 32 / 0.3), transparent 65%);
     }
   }
 
@@ -428,6 +428,21 @@
     &.wave-bottom {
       @apply bottom-0 rotate-180;
     }
+  }
+
+  /* A thin gradient line along the top of a card. */
+  .card-accent {
+    @apply relative overflow-hidden;
+
+    &::before {
+      content: "";
+      @apply absolute inset-x-0 top-0 h-1;
+      background: linear-gradient(90deg, var(--color-lagoon), var(--color-sea), var(--color-sun), var(--color-coral));
+    }
+  }
+
+  .site-footer {
+    background: linear-gradient(170deg, #e2f5f6 0%, #f1f8f4 50%, #ffeadf 100%);
   }
 
   /* Gradient icon tiles (white icon on lagoon → ocean, or coral → sun). */
@@ -445,15 +460,15 @@
   .page-glow {
     @apply pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46rem];
     background:
-      radial-gradient(42rem 26rem at 88% 0%, rgb(20 166 179 / 0.2), transparent 70%),
-      radial-gradient(34rem 22rem at 0% 30%, rgb(240 112 90 / 0.12), transparent 70%);
+      radial-gradient(42rem 26rem at 88% 0%, rgb(0 184 200 / 0.3), transparent 70%),
+      radial-gradient(34rem 22rem at 0% 30%, rgb(255 106 72 / 0.2), transparent 70%);
   }
 
   .hero-blobs {
     @apply pointer-events-none absolute inset-0 -z-10;
 
     & span {
-      @apply absolute block rounded-full opacity-50 blur-3xl;
+      @apply absolute block rounded-full opacity-70 blur-3xl;
     }
 
     & span:nth-child(1) {
@@ -464,13 +479,13 @@
     & span:nth-child(2) {
       @apply bottom-[5%] left-[-12%] size-[28rem];
       background: radial-gradient(circle, var(--color-coral), transparent 68%);
-      opacity: 0.35;
+      opacity: 0.5;
     }
 
     & span:nth-child(3) {
       @apply top-[8%] right-[38%] size-[20rem];
       background: radial-gradient(circle, var(--color-sun), transparent 68%);
-      opacity: 0.35;
+      opacity: 0.45;
     }
   }
 
@@ -486,7 +501,7 @@
   /* The one dark band (final call to action): navy with lagoon and coral light. */
   .band-dark {
     @apply relative isolate overflow-hidden rounded-card bg-night text-white;
-    background-image: linear-gradient(120deg, var(--color-night) 0%, #10405e 55%, #0a5d68 100%);
+    background-image: linear-gradient(120deg, #0c1d33 0%, #0b4a7a 50%, #00717d 100%);
 
     &::before {
       content: "";

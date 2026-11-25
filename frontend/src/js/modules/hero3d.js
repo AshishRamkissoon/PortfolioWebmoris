@@ -91,9 +91,9 @@ export function initHero3D(container) {
   const uniforms = {
     uTime: { value: 0 },
     uPointer: { value: [0, 0] },
-    uSea: { value: new Color("#14a6b3") },
-    uCoral: { value: new Color("#f0705a") },
-    uOcean: { value: new Color("#0f5f8c") },
+    uSea: { value: new Color("#00b8c8") },
+    uCoral: { value: new Color("#ff6a48") },
+    uOcean: { value: new Color("#0067b8") },
   };
   const material = new ShaderMaterial({
     uniforms,
