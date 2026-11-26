@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Our Work" %} · {{ site_settings.site_name }}{% endblock %}
+{% block meta_description %}{{ work_intro }}{% endblock %}
+
+{% block content %}
+<section class="container-site pt-24 sm:pt-32">
+  <p data-reveal class="eyebrow">{% translate "Our Work" %}</p>
+  <h1 class="mt-4 max-w-4xl font-display text-5xl font-bold tracking-tight sm:text-7xl">{{ work_title }}</h1>
+  <p class="mt-6 max-w-2xl text-lg text-ink-300">{{ work_intro }}</p>
+  <nav aria-label="{% translate 'On this page' %}" class="mt-8 flex flex-wrap gap-3">
+    {% if templates %}<a href="#ready-made" class="btn-ghost">{% translate "Ready-made websites" %} &darr;</a>{% endif %}
+    {% if projects %}<a href="#client-projects" class="btn-ghost">{% translate "Client projects" %} &darr;</a>{% endif %}
+  </nav>
+</section>
+
+{% if templates %}
+<div class="band-tint" id="ready-made">
+  {% include "components/wave.html" with position="top" %}
+  <section class="container-site scroll-mt-28">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      {% translate "Ready-made websites" as eyebrow %}{% translate "Try them live, then make one yours." as title %}{% translate "Designs for your industry that we customise with your brand, content and domain. Open a live demo to see exactly how it works." as intro %}
+      {% include "components/section_heading.html" with eyebrow=eyebrow title=title intro=intro only %}
+      <a href="{% url 'readymade:list' %}" class="btn-ghost">{% translate "Filter by industry" %} &rarr;</a>
+    </div>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {% for template in templates %}
+        {% cycle "0" "0.1" "0.2" as delay silent %}
+        {% include "readymade/partials/card.html" %}
+      {% endfor %}
+    </div>
+  </section>
+  {% include "components/wave.html" with position="bottom" %}
+</div>
+{% endif %}
+
+{% if projects %}
+<section id="client-projects" class="container-site mt-16 scroll-mt-28">
+  <div class="flex flex-wrap items-end justify-between gap-6">
+    {% translate "Client projects" as eyebrow %}{% translate "Custom websites for real clients." as title %}{% translate "Projects we design and build from scratch, including the ones we're working on right now." as intro %}
+    {% include "components/section_heading.html" with eyebrow=eyebrow title=title intro=intro only %}
+    <a href="{% url 'portfolio:list' %}" class="btn-ghost">{% translate "View all projects" %} &rarr;</a>
+  </div>
+  <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {% for project in projects %}
+      {% cycle "0" "0.1" "0.2" as delay silent %}
+      {% include "portfolio/partials/card.html" %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% include "components/cta_band.html" %}
+{% endblock %}

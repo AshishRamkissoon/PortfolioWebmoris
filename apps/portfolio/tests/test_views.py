@@ -189,8 +189,21 @@ def test_detail_is_translated(client):
 
 
 def test_nav_marks_portfolio_on_detail_pages(client):
-    content = client.get(ProjectFactory().get_absolute_url()).content.decode()
-    assert 'href="/en/portfolio/" class="nav-link" aria-current="page"' in content
+    from apps.core.models import SiteSettings
+
+    url = ProjectFactory().get_absolute_url()
+    # Combined menu (default): "Our Work" is highlighted.
+    assert (
+        'href="/en/our-work/" class="nav-link" aria-current="page"'
+        in client.get(url).content.decode()
+    )
+    site_settings = SiteSettings.load()
+    site_settings.combine_work_menu = False
+    site_settings.save()
+    assert (
+        'href="/en/portfolio/" class="nav-link" aria-current="page"'
+        in client.get(url).content.decode()
+    )
 
 
 # --- Admin & seed -----------------------------------------------------------

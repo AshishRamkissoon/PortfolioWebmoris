@@ -22,6 +22,7 @@ class StaticPagesSitemap(_Multilingual):
     def items(self):
         pages = [
             ("core:home", 1.0),
+            ("core:work", 0.9),
             ("portfolio:list", 0.9),
             ("services:list", 0.9),
             ("readymade:list", 0.8),

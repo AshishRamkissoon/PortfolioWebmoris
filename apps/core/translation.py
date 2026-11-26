@@ -35,6 +35,8 @@ class SiteSettingsTranslationOptions(TranslationOptions):
         "promises_intro",
         "faq_eyebrow",
         "faq_title",
+        "work_title",
+        "work_intro",
     )
 
 

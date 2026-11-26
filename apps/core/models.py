@@ -184,6 +184,28 @@ class SiteSettings(SingletonModel):
         ),
     )
 
+    # "Our Work": ready-made websites and client projects on one page, one menu item.
+    combine_work_menu = models.BooleanField(
+        _("combine portfolio and ready-made websites"),
+        default=True,
+        help_text=_(
+            'One "Our Work" menu item and page with two labelled sections. Untick to show '
+            '"Portfolio" and "Ready-made Sites" as separate menu items.'
+        ),
+    )
+    work_title = models.CharField(
+        _("Our Work page heading"),
+        max_length=120,
+        blank=True,
+        help_text=_("Leave blank to use the default text."),
+    )
+    work_intro = models.CharField(
+        _("Our Work page intro"),
+        max_length=240,
+        blank=True,
+        help_text=_("Leave blank to use the default text."),
+    )
+
     # Promises and FAQ sections
     promises_on_home = models.BooleanField(_("show promises on Home"), default=True)
     promises_on_pricing = models.BooleanField(_("show promises on Pricing"), default=True)

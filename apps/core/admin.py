@@ -91,6 +91,7 @@ class SiteSettingsAdmin(SingletonAdminMixin, TabbedTranslationAdmin):
             {"fields": ("hero_badge", "hero_badge_member", "hero_badge_text")},
         ),
         ("Home sections", {"fields": ("home_projects_position", "showcase_min_completed")}),
+        ("Our Work page", {"fields": ("combine_work_menu", "work_title", "work_intro")}),
         (
             "Promises and FAQ",
             {

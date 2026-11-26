@@ -46,7 +46,7 @@
         <a href="{{ hero_quote_url }}" class="btn-primary btn-lg group" data-magnetic data-hero-cta>
           {{ hero_text.cta }}<span aria-hidden="true" class="ml-2 inline-block transition group-hover:translate-x-1">&rarr;</span>
         </a>
-        <a href="{% url 'portfolio:list' %}" class="btn-ghost btn-lg" data-magnetic>{% translate "View Our Work" %}</a>
+        <a href="{% if site_settings.combine_work_menu %}{% url 'core:work' %}{% else %}{% url 'portfolio:list' %}{% endif %}" class="btn-ghost btn-lg" data-magnetic>{% translate "View Our Work" %}</a>
       </div>
 
       {% if hero_director %}

@@ -373,3 +373,47 @@ def test_french_sentences_with_links_are_translated(client):
     content = client.get("/fr/contact/").content.decode()
     assert "Nous utilisons vos coordonnées uniquement pour répondre" in content
     assert "We only use your details" not in content
+
+
+# --- "Our Work": ready-made websites and client projects together
+
+
+def test_our_work_page_lists_ready_made_first_then_client_projects(client):
+    call_command("seed_demo", stdout=StringIO())
+    response = client.get("/en/our-work/")
+    content = response.content.decode()
+    assert response.status_code == 200
+    ready, projects = content.index('id="ready-made"'), content.index('id="client-projects"')
+    assert ready < projects
+    assert "Lagon Bistro" in content[ready:projects]
+    assert "Websites built to win clients." in content
+    assert "Nos réalisations" in client.get("/fr/our-work/").content.decode()
+
+
+def test_menu_combines_work_by_default_and_can_split(client):
+    from django.urls import reverse
+
+    content = client.get("/en/").content.decode()
+    work_url = reverse("core:work")
+    assert f'href="{work_url}" class="nav-link"' in content
+    assert f'href="{reverse("portfolio:list")}" class="nav-link"' not in content
+    assert f'href="{work_url}" class="btn-ghost btn-lg"' in content  # hero "View Our Work"
+    # Ready-made and portfolio pages highlight "Our Work".
+    readymade = client.get(reverse("readymade:list")).content.decode()
+    assert f'href="{work_url}" class="nav-link" aria-current="page"' in readymade
+
+    _settings(combine_work_menu=False)
+    content = client.get("/en/").content.decode()
+    assert f'href="{work_url}" class="nav-link"' not in content
+    assert f'href="{reverse("portfolio:list")}" class="nav-link"' in content
+    assert f'href="{reverse("readymade:list")}" class="nav-link"' in content
+
+
+def test_our_work_texts_from_site_settings(client):
+    _settings(work_title_en="Everything we've built", work_intro_en="Demos and real projects.")
+    content = client.get("/en/our-work/").content.decode()
+    assert "Everything we&#x27;ve built" in content and "Demos and real projects." in content
+
+
+def test_our_work_in_sitemap(client):
+    assert "/en/our-work/" in client.get("/sitemap.xml").content.decode()

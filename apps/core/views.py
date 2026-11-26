@@ -4,6 +4,7 @@ from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.utils.http import urlencode
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET
 
 from apps.portfolio.models import Project
@@ -86,6 +87,27 @@ def home(request):
             "featured_templates": WebsiteTemplate.objects.featured().select_related("industry")[:3],
             "process_steps": ProcessStep.objects.all(),
             "packages": Package.objects.published().order_by("order")[:3],
+        },
+    )
+
+
+def work(request):
+    """Ready-made websites first (live demos), then client projects, in labelled sections."""
+    s = SiteSettings.load()
+    return render(
+        request,
+        "pages/work.html",
+        {
+            "work_title": s.text_or(s.work_title, _("Websites built to win clients.")),
+            "work_intro": s.text_or(
+                s.work_intro,
+                _(
+                    "Ready-made websites you can try live today, and the custom projects we "
+                    "build for our clients."
+                ),
+            ),
+            "templates": WebsiteTemplate.objects.published().select_related("industry"),
+            "projects": Project.objects.published().prefetch_related("categories")[:6],
         },
     )
 

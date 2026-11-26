@@ -612,7 +612,10 @@
   color: rgb(255 255 255 / 0.88);
 }
 
-.site-header .nav-link:hover,
+.site-header .nav-link:hover {
+  color: #ffffff;
+}
+
 .site-header .nav-link[aria-current="page"] {
   color: var(--color-sea);
 }

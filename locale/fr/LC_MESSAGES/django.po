@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Webmoris\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 12:33-0800\n"
+"POT-Creation-Date: 2026-11-26 11:20-0800\n"
 "PO-Revision-Date: 2026-10-31 12:00+0400\n"
 "Last-Translator: Webmoris\n"
 "Language-Team: French\n"
@@ -132,9 +132,10 @@ msgstr ""
 #: .\apps\core\models.py:104 .\apps\core\models.py:110
 #: .\apps\core\models.py:116 .\apps\core\models.py:122
 #: .\apps\core\models.py:128 .\apps\core\models.py:163
-#: .\apps\core\models.py:195 .\apps\core\models.py:201
-#: .\apps\core\models.py:207 .\apps\core\models.py:213
-#: .\apps\core\models.py:219
+#: .\apps\core\models.py:200 .\apps\core\models.py:206
+#: .\apps\core\models.py:217 .\apps\core\models.py:223
+#: .\apps\core\models.py:229 .\apps\core\models.py:235
+#: .\apps\core\models.py:241
 msgid "Leave blank to use the default text."
 msgstr ""
 
@@ -214,136 +215,152 @@ msgstr ""
 msgid "From this many finished projects, the section is called \"Selected work\" instead of \"Work in progress\" (and moves first when set to automatic)."
 msgstr ""
 
-#: .\apps\core\models.py:188
-msgid "show promises on Home"
-msgstr ""
-
 #: .\apps\core\models.py:189
-msgid "show promises on Pricing"
-msgstr ""
-
-#: .\apps\core\models.py:190
-msgid "show promises on Contact"
+msgid "combine portfolio and ready-made websites"
 msgstr ""
 
 #: .\apps\core\models.py:192
-msgid "promises eyebrow"
+msgid "One \"Our Work\" menu item and page with two labelled sections. Untick to show \"Portfolio\" and \"Ready-made Sites\" as separate menu items."
 msgstr ""
 
-#: .\apps\core\models.py:198
-msgid "promises heading"
+#: .\apps\core\models.py:197
+msgid "Our Work page heading"
 msgstr ""
 
-#: .\apps\core\models.py:204
-msgid "promises intro"
+#: .\apps\core\models.py:203
+msgid "Our Work page intro"
 msgstr ""
 
 #: .\apps\core\models.py:210
+msgid "show promises on Home"
+msgstr ""
+
+#: .\apps\core\models.py:211
+msgid "show promises on Pricing"
+msgstr ""
+
+#: .\apps\core\models.py:212
+msgid "show promises on Contact"
+msgstr ""
+
+#: .\apps\core\models.py:214
+msgid "promises eyebrow"
+msgstr ""
+
+#: .\apps\core\models.py:220
+msgid "promises heading"
+msgstr ""
+
+#: .\apps\core\models.py:226
+msgid "promises intro"
+msgstr ""
+
+#: .\apps\core\models.py:232
 msgid "FAQ eyebrow"
 msgstr ""
 
-#: .\apps\core\models.py:216
+#: .\apps\core\models.py:238
 msgid "FAQ heading"
 msgstr ""
 
-#: .\apps\core\models.py:223 .\apps\core\models.py:224
+#: .\apps\core\models.py:245 .\apps\core\models.py:246
 msgid "site settings"
 msgstr ""
 
-#: .\apps\core\models.py:236
+#: .\apps\core\models.py:258
 msgid "Mobile-ready"
 msgstr "Adapté au mobile"
 
-#: .\apps\core\models.py:236
+#: .\apps\core\models.py:258
 msgid "English & French"
 msgstr "Anglais & français"
 
-#: .\apps\core\models.py:236 .\apps\leads\models.py:77
+#: .\apps\core\models.py:258 .\apps\leads\models.py:77
 msgid "WhatsApp button"
 msgstr "Bouton WhatsApp"
 
-#: .\apps\core\models.py:240
+#: .\apps\core\models.py:262
 msgid "Web development & AI marketing · Mauritius"
 msgstr "Développement web & marketing IA · Maurice"
 
-#: .\apps\core\models.py:242
+#: .\apps\core\models.py:264
 msgid "We build websites that"
 msgstr "Nous créons des sites qui"
 
-#: .\apps\core\models.py:243
+#: .\apps\core\models.py:265
 msgid "win clients."
 msgstr "attirent des clients."
 
-#: .\apps\core\models.py:245
+#: .\apps\core\models.py:267
 msgid "See what we could build for you"
 msgstr "Découvrez ce que nous pouvons créer pour vous"
 
-#: .\apps\core\models.py:247
+#: .\apps\core\models.py:269
 msgid "Start my website"
 msgstr "Lancer mon site"
 
-#: .\apps\core\models.py:250
+#: .\apps\core\models.py:272
 msgid "Talk to me directly"
 msgstr "Parlez-moi directement"
 
-#: .\apps\core\models.py:289
+#: .\apps\core\models.py:311
 msgid "story heading"
 msgstr ""
 
-#: .\apps\core\models.py:290
+#: .\apps\core\models.py:312
 msgid "our story"
 msgstr ""
 
-#: .\apps\core\models.py:291
+#: .\apps\core\models.py:313
 msgid "mission"
 msgstr ""
 
-#: .\apps\core\models.py:293
+#: .\apps\core\models.py:315
 msgid "values"
 msgstr ""
 
-#: .\apps\core\models.py:293
+#: .\apps\core\models.py:315
 msgid "One per line, as “Title: description”."
 msgstr ""
 
-#: .\apps\core\models.py:296
+#: .\apps\core\models.py:318
 msgid "tools & technologies"
 msgstr ""
 
-#: .\apps\core\models.py:296 .\apps\portfolio\models.py:51
+#: .\apps\core\models.py:318 .\apps\portfolio\models.py:51
 msgid "Comma-separated."
 msgstr ""
 
-#: .\apps\core\models.py:300 .\apps\core\models.py:301
+#: .\apps\core\models.py:322 .\apps\core\models.py:323
 msgid "about page"
 msgstr ""
 
-#: .\apps\core\models.py:322 .\apps\leads\models.py:20
+#: .\apps\core\models.py:344 .\apps\leads\models.py:20
 #: .\apps\portfolio\models.py:12 .\apps\pricing\models.py:33
 #: .\apps\pricing\models.py:265 .\apps\readymade\models.py:21
 #: .\apps\readymade\models.py:47 .\apps\services\models.py:11
 msgid "name"
 msgstr "nom"
 
-#: .\apps\core\models.py:323
+#: .\apps\core\models.py:345
 msgid "role"
 msgstr ""
 
-#: .\apps\core\models.py:324
+#: .\apps\core\models.py:346
 msgid "short bio"
 msgstr ""
 
-#: .\apps\core\models.py:326
+#: .\apps\core\models.py:348
 msgid "photo"
 msgstr ""
 
-#: .\apps\core\models.py:343 .\apps\core\models.py:477
+#: .\apps\core\models.py:365 .\apps\core\models.py:499
 msgid "show on site"
 msgstr ""
 
-#: .\apps\core\models.py:344 .\apps\core\models.py:364
-#: .\apps\core\models.py:392 .\apps\core\models.py:411
-#: .\apps\core\models.py:478 .\apps\portfolio\models.py:14
+#: .\apps\core\models.py:366 .\apps\core\models.py:386
+#: .\apps\core\models.py:414 .\apps\core\models.py:433
+#: .\apps\core\models.py:500 .\apps\portfolio\models.py:14
 #: .\apps\portfolio\models.py:104 .\apps\portfolio\models.py:157
 #: .\apps\portfolio\models.py:185 .\apps\pricing\models.py:93
 #: .\apps\pricing\models.py:299 .\apps\readymade\models.py:23
@@ -353,195 +370,195 @@ msgstr ""
 msgid "order"
 msgstr ""
 
-#: .\apps\core\models.py:348
+#: .\apps\core\models.py:370
 msgid "team member"
 msgstr ""
 
-#: .\apps\core\models.py:349
+#: .\apps\core\models.py:371
 msgid "team members"
 msgstr ""
 
-#: .\apps\core\models.py:362 .\apps\core\models.py:389
-#: .\apps\core\models.py:428 .\apps\portfolio\models.py:41
+#: .\apps\core\models.py:384 .\apps\core\models.py:411
+#: .\apps\core\models.py:450 .\apps\portfolio\models.py:41
 #: .\apps\services\models.py:47
 msgid "title"
 msgstr ""
 
-#: .\apps\core\models.py:363 .\apps\pricing\models.py:164
+#: .\apps\core\models.py:385 .\apps\pricing\models.py:164
 #: .\apps\readymade\models.py:56 .\apps\services\models.py:51
 msgid "description"
 msgstr ""
 
-#: .\apps\core\models.py:368
+#: .\apps\core\models.py:390
 msgid "process step"
 msgstr ""
 
-#: .\apps\core\models.py:369
+#: .\apps\core\models.py:391
 msgid "process steps"
 msgstr ""
 
-#: .\apps\core\models.py:379
+#: .\apps\core\models.py:401
 msgid "Tick"
 msgstr ""
 
-#: .\apps\core\models.py:380
+#: .\apps\core\models.py:402
 msgid "Shield"
 msgstr ""
 
-#: .\apps\core\models.py:381
+#: .\apps\core\models.py:403
 msgid "Key"
 msgstr ""
 
-#: .\apps\core\models.py:382
+#: .\apps\core\models.py:404
 msgid "Wallet"
 msgstr ""
 
-#: .\apps\core\models.py:383
+#: .\apps\core\models.py:405
 msgid "Clock"
 msgstr ""
 
-#: .\apps\core\models.py:384 .\apps\services\models.py:37
+#: .\apps\core\models.py:406 .\apps\services\models.py:37
 msgid "Chat"
 msgstr ""
 
-#: .\apps\core\models.py:385 .\apps\services\models.py:35
+#: .\apps\core\models.py:407 .\apps\services\models.py:35
 msgid "Refresh"
 msgstr ""
 
-#: .\apps\core\models.py:386 .\apps\services\models.py:34
+#: .\apps\core\models.py:408 .\apps\services\models.py:34
 msgid "Rocket"
 msgstr ""
 
-#: .\apps\core\models.py:388 .\apps\services\models.py:49
+#: .\apps\core\models.py:410 .\apps\services\models.py:49
 msgid "icon"
 msgstr ""
 
-#: .\apps\core\models.py:390
+#: .\apps\core\models.py:412
 msgid "text"
 msgstr ""
 
-#: .\apps\core\models.py:391 .\apps\core\models.py:410
+#: .\apps\core\models.py:413 .\apps\core\models.py:432
 msgid "show on the site"
 msgstr ""
 
-#: .\apps\core\models.py:396
+#: .\apps\core\models.py:418
 msgid "promise"
 msgstr ""
 
-#: .\apps\core\models.py:397
+#: .\apps\core\models.py:419
 msgid "promises"
 msgstr ""
 
-#: .\apps\core\models.py:406 .\apps\services\models.py:78
+#: .\apps\core\models.py:428 .\apps\services\models.py:78
 msgid "question"
 msgstr ""
 
-#: .\apps\core\models.py:407 .\apps\services\models.py:79
+#: .\apps\core\models.py:429 .\apps\services\models.py:79
 msgid "answer"
 msgstr ""
 
-#: .\apps\core\models.py:407 .\apps\core\models.py:429
+#: .\apps\core\models.py:429 .\apps\core\models.py:451
 msgid "Plain text. Blank lines start paragraphs."
 msgstr ""
 
-#: .\apps\core\models.py:408
+#: .\apps\core\models.py:430
 msgid "show on Pricing"
 msgstr ""
 
-#: .\apps\core\models.py:409
+#: .\apps\core\models.py:431
 msgid "show on Contact"
 msgstr ""
 
-#: .\apps\core\models.py:415 .\apps\core\templatetags\core_tags.py:107
+#: .\apps\core\models.py:437 .\apps\core\templatetags\core_tags.py:107
 #: .\apps\services\models.py:84 .\templates\services\detail.html:67
 msgid "FAQ"
 msgstr "FAQ"
 
-#: .\apps\core\models.py:416 .\apps\services\models.py:85
+#: .\apps\core\models.py:438 .\apps\services\models.py:85
 msgid "FAQs"
 msgstr ""
 
-#: .\apps\core\models.py:424 .\templates\partials\footer.html:37
+#: .\apps\core\models.py:446 .\templates\partials\footer.html:37
 msgid "Privacy Policy"
 msgstr "Politique de confidentialité"
 
-#: .\apps\core\models.py:425 .\templates\partials\footer.html:38
+#: .\apps\core\models.py:447 .\templates\partials\footer.html:38
 msgid "Terms & Conditions"
 msgstr "Conditions générales"
 
-#: .\apps\core\models.py:427
+#: .\apps\core\models.py:449
 msgid "page"
 msgstr ""
 
-#: .\apps\core\models.py:429
+#: .\apps\core\models.py:451
 msgid "content"
 msgstr ""
 
-#: .\apps\core\models.py:430
+#: .\apps\core\models.py:452
 msgid "last updated"
 msgstr ""
 
-#: .\apps\core\models.py:434
+#: .\apps\core\models.py:456
 msgid "legal page"
 msgstr ""
 
-#: .\apps\core\models.py:435
+#: .\apps\core\models.py:457
 msgid "legal pages"
 msgstr ""
 
-#: .\apps\core\models.py:447 .\apps\portfolio\models.py:156
+#: .\apps\core\models.py:469 .\apps\portfolio\models.py:156
 msgid "label"
 msgstr ""
 
-#: .\apps\core\models.py:447
+#: .\apps\core\models.py:469
 msgid "E.g. “Restaurant”."
 msgstr ""
 
-#: .\apps\core\models.py:448 .\apps\portfolio\models.py:13
+#: .\apps\core\models.py:470 .\apps\portfolio\models.py:13
 #: .\apps\portfolio\models.py:42 .\apps\pricing\models.py:34
 #: .\apps\readymade\models.py:22 .\apps\readymade\models.py:48
 #: .\apps\services\models.py:12 .\apps\services\models.py:48
 msgid "slug"
 msgstr ""
 
-#: .\apps\core\models.py:450
+#: .\apps\core\models.py:472
 msgid "typical features"
 msgstr ""
 
-#: .\apps\core\models.py:452
+#: .\apps\core\models.py:474
 msgid "One per line, e.g. “Table booking”. The first three float around the preview."
 msgstr ""
 
-#: .\apps\core\models.py:457 .\apps\leads\models.py:102
+#: .\apps\core\models.py:479 .\apps\leads\models.py:102
 #: .\apps\pricing\models.py:99 .\apps\pricing\models.py:252
 msgid "package"
 msgstr ""
 
-#: .\apps\core\models.py:461
+#: .\apps\core\models.py:483
 msgid "Its “From” price is shown when this business type is picked."
 msgstr ""
 
-#: .\apps\core\models.py:465
+#: .\apps\core\models.py:487
 msgid "ready-made demo"
 msgstr ""
 
-#: .\apps\core\models.py:469
+#: .\apps\core\models.py:491
 msgid "Shown in the preview window."
 msgstr ""
 
-#: .\apps\core\models.py:472
+#: .\apps\core\models.py:494
 msgid "project type in the brief"
 msgstr ""
 
-#: .\apps\core\models.py:475
+#: .\apps\core\models.py:497
 msgid "Pre-ticked in the project brief when “Start my website” is clicked."
 msgstr ""
 
-#: .\apps\core\models.py:482
+#: .\apps\core\models.py:504
 msgid "hero business type"
 msgstr ""
 
-#: .\apps\core\models.py:483
+#: .\apps\core\models.py:505
 msgid "hero business types"
 msgstr ""
 
@@ -570,6 +587,14 @@ msgstr ""
 #: .\apps\core\video.py:41
 msgid "Use a YouTube or Vimeo video link."
 msgstr ""
+
+#: .\apps\core\views.py:101
+msgid "Websites built to win clients."
+msgstr "Des sites conçus pour attirer des clients."
+
+#: .\apps\core\views.py:105
+msgid "Ready-made websites you can try live today, and the custom projects we build for our clients."
+msgstr "Des sites clés en main à essayer en direct dès aujourd'hui, et les projets sur mesure que nous créons pour nos clients."
 
 #: .\apps\leads\emails.py:47
 #, python-format
@@ -1738,7 +1763,7 @@ msgid "Open the link to pay with PayPal, MCB Juice or bank transfer:"
 msgstr "Ouvrez le lien pour payer par PayPal, MCB Juice ou virement bancaire :"
 
 #: .\templates\leads\contact.html:4 .\templates\leads\contact.html:9
-#: .\templates\partials\nav_links.html:7
+#: .\templates\partials\nav_links.html:11
 msgid "Contact"
 msgstr "Contact"
 
@@ -1845,7 +1870,7 @@ msgstr "Demande pour %(name)s"
 msgid "Tell us a little about your business and we'll show you how this website would look with your brand."
 msgstr "Parlez-nous un peu de votre entreprise et nous vous montrerons ce site aux couleurs de votre marque."
 
-#: .\templates\pages\about.html:4 .\templates\partials\nav_links.html:6
+#: .\templates\pages\about.html:4 .\templates\partials\nav_links.html:10
 msgid "About"
 msgstr "À propos"
 
@@ -1903,7 +1928,8 @@ msgstr "Démo clé en main"
 msgid "Live preview"
 msgstr "Aperçu en direct"
 
-#: .\templates\pages\home.html:91
+#: .\templates\pages\home.html:91 .\templates\pages\work.html:13
+#: .\templates\pages\work.html:23
 msgid "Ready-made websites"
 msgstr "Sites clés en main"
 
@@ -1947,6 +1973,44 @@ msgstr "Toutes les formules"
 #: .\templates\pages\legal.html:9
 msgid "Last updated"
 msgstr "Dernière mise à jour"
+
+#: .\templates\pages\work.html:4 .\templates\pages\work.html:9
+#: .\templates\partials\nav_links.html:3
+msgid "Our Work"
+msgstr "Nos réalisations"
+
+#: .\templates\pages\work.html:12
+msgid "On this page"
+msgstr "Sur cette page"
+
+#: .\templates\pages\work.html:14 .\templates\pages\work.html:41
+msgid "Client projects"
+msgstr "Projets clients"
+
+#: .\templates\pages\work.html:23
+msgid "Try them live, then make one yours."
+msgstr "Essayez-les en direct, puis adoptez le vôtre."
+
+#: .\templates\pages\work.html:23
+msgid "Designs for your industry that we customise with your brand, content and domain. Open a live demo to see exactly how it works."
+msgstr "Des designs pour votre secteur, personnalisés avec votre marque, vos contenus et votre domaine. Ouvrez une démo en ligne pour voir exactement comment ça fonctionne."
+
+#: .\templates\pages\work.html:25 .\templates\readymade\partials\grid.html:4
+msgid "Filter by industry"
+msgstr "Filtrer par secteur"
+
+#: .\templates\pages\work.html:41
+msgid "Custom websites for real clients."
+msgstr "Des sites sur mesure pour de vrais clients."
+
+#: .\templates\pages\work.html:41
+msgid "Projects we design and build from scratch, including the ones we're working on right now."
+msgstr "Des projets que nous concevons de A à Z, y compris ceux en cours de réalisation."
+
+#: .\templates\pages\work.html:43
+#: .\templates\portfolio\partials\home_section.html:14
+msgid "View all projects"
+msgstr "Voir tous les projets"
 
 #: .\templates\partials\consent_banner.html:2
 msgid "Cookie consent"
@@ -1993,21 +2057,21 @@ msgstr "Menu"
 msgid "Language"
 msgstr "Langue"
 
-#: .\templates\partials\nav_links.html:2 .\templates\portfolio\list.html:4
+#: .\templates\partials\nav_links.html:5 .\templates\portfolio\list.html:4
 #: .\templates\portfolio\list.html:10
 msgid "Portfolio"
 msgstr "Portfolio"
 
-#: .\templates\partials\nav_links.html:3
+#: .\templates\partials\nav_links.html:6
 msgid "Ready-made Sites"
 msgstr "Sites clés en main"
 
-#: .\templates\partials\nav_links.html:4 .\templates\portfolio\detail.html:30
+#: .\templates\partials\nav_links.html:8 .\templates\portfolio\detail.html:30
 #: .\templates\services\list.html:4 .\templates\services\list.html:9
 msgid "Services"
 msgstr "Services"
 
-#: .\templates\partials\nav_links.html:5 .\templates\pricing\list.html:4
+#: .\templates\partials\nav_links.html:9 .\templates\pricing\list.html:4
 #: .\templates\pricing\list.html:11
 msgid "Pricing"
 msgstr "Tarifs"
@@ -2167,10 +2231,6 @@ msgstr "Ce que nous construisons en ce moment."
 #: .\templates\portfolio\partials\home_section.html:11
 msgid "A look at the client projects we're currently designing and developing."
 msgstr "Un aperçu des projets clients que nous concevons et développons actuellement."
-
-#: .\templates\portfolio\partials\home_section.html:14
-msgid "View all projects"
-msgstr "Voir tous les projets"
 
 #: .\templates\pricing\checkout.html:4 .\templates\pricing\checkout.html:10
 msgid "Checkout"
@@ -2543,10 +2603,6 @@ msgstr "Détails"
 #: .\templates\readymade\partials\grid.html:3
 msgid "Website templates"
 msgstr "Modèles de sites"
-
-#: .\templates\readymade\partials\grid.html:4
-msgid "Filter by industry"
-msgstr "Filtrer par secteur"
 
 #: .\templates\readymade\partials\grid.html:15
 msgid "New ready-made websites are on the way — check back soon."

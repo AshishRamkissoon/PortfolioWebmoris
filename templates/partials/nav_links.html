@@ -1,6 +1,10 @@
 {% load i18n %}{% with ns=request.resolver_match.namespace current=request.resolver_match.url_name %}
+{% if site_settings.combine_work_menu %}
+<a href="{% url 'core:work' %}" class="nav-link" {% if current == 'work' or ns == 'portfolio' or ns == 'readymade' %}aria-current="page"{% endif %}>{% translate "Our Work" %}</a>
+{% else %}
 <a href="{% url 'portfolio:list' %}" class="nav-link" {% if ns == 'portfolio' %}aria-current="page"{% endif %}>{% translate "Portfolio" %}</a>
 <a href="{% url 'readymade:list' %}" class="nav-link" {% if ns == 'readymade' %}aria-current="page"{% endif %}>{% translate "Ready-made Sites" %}</a>
+{% endif %}
 <a href="{% url 'services:list' %}" class="nav-link" {% if ns == 'services' %}aria-current="page"{% endif %}>{% translate "Services" %}</a>
 <a href="{% url 'pricing:list' %}" class="nav-link" {% if ns == 'pricing' %}aria-current="page"{% endif %}>{% translate "Pricing" %}</a>
 <a href="{% url 'core:about' %}" class="nav-link" {% if current == 'about' %}aria-current="page"{% endif %}>{% translate "About" %}</a>
