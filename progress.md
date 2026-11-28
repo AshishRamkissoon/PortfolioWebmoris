@@ -29,6 +29,7 @@
 | 16 | Clear Promises and FAQ | ✅ Completed | 2026-11-23 | 2026-11-23 | 2026-11-24 |
 | 17 | Admin Controls for Home, Promises and FAQ | ✅ Completed | 2026-11-24 | 2026-11-24 | 2026-11-24 |
 | 18 | "Lagoon" Light Theme | ✅ Completed | 2026-11-25 | 2026-11-25 | 2026-11-28 |
+| 19 | WordPress-style Admin | 🔵 Awaiting approval | 2026-11-28 | 2026-11-28 | |
 
 ## Open Decisions / Blockers
 - [ ] Brand assets needed: logo, colours and fonts. Placeholder design tokens are in `frontend/src/css/main.css`.
@@ -49,6 +50,13 @@
 
 ## Activity Log
 <!-- Newest entry first. Format: YYYY-MM-DD — Phase N — event — short note -->
+- 2026-11-28 — Phase 19 — Ready for review — WordPress-style admin (branch `phase/19-admin-theme`), no new package, strict CSP unchanged.
+  - **Menu** in plain language: Dashboard, Inbox (quote requests, ready-made enquiries), Sales (orders, payment requests, packages), Our Work, Services, Pages, Settings; models not listed fall under "Other". Dark sidebar with icons running from the top bar; current section open, others open as a flyout on hover/keyboard; coral badges for new leads and Juice/bank payments to verify. On phones a "Menu" button opens it (no JavaScript).
+  - **Dashboard** (admin home): "Needs your attention" (links straight to filtered lists), latest enquiries, quick actions (site settings, add project / ready-made website / service / FAQ, About page, view site), "At a glance" counts, your recent changes. Users only see what their permissions allow.
+  - **Theme**: black top bar (Webmoris logo, Visit site, Hi + name, Change password, Log out), Lagoon colours on lists, forms, buttons and the login page, plain list titles ("Ready-made enquiries"), no dark mode.
+  - **Fix**: Site settings / About page could be created by any staff account when missing; now needs the add permission.
+  - **Test**: log in to the admin; try the menu, a list, an edit form and the dashboard on desktop and phone. Tests (12 new) and ruff pass; no migration needed.
+- 2026-11-28 — Phase 19 — Started — Owner: "the admin panel should be as user friendly as possible, such as wordpress admin style". Custom Webmoris admin theme chosen over the Unfold package (branch `phase/19-admin-theme`).
 - 2026-11-28 — Deployment — Live on https://webmoris.com (Hostinger KVM 2, Nginx + Gunicorn + PostgreSQL, Let's Encrypt). The 6 live demos are online at islandexplorer / lagonbistro / drivemoris / villaselect / ecolodge / streetfood .webmoris.com (HTTPS, noindex, strict CSP); demos and demo kit now point to webmoris.com instead of webmoris.mu. Still to do: site email (Hostinger mailbox), off-server backups, real content in the admin.
 - 2026-11-28 — Phase 18 — Approved — Owner: "Approve the white Lagoon design." Merged into main.
 - 2026-11-26 — Phase 18 — Owner change — "Our Work" (owner: only one portfolio project): one menu item and a new page `/our-work/` (FR "Nos réalisations") with the ready-made websites first (live demos, WhatsApp) and a separately labelled "Client projects" section, so demos are never presented as client work. Existing portfolio and ready-made pages and links unchanged (menu highlights "Our Work" on them); hero "View Our Work" goes to the new page; added to the sitemap. Admin → Site settings → Our Work page: on/off switch (untick to show Portfolio and Ready-made Sites separately again), page heading and intro (EN/FR). Menu hover is now white so only the current page is teal.

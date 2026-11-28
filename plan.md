@@ -558,6 +558,23 @@ Same as Phase 10: all pages work on mobile and desktop with no console errors; f
 
 ---
 
+## Phase 19 — WordPress-style Admin
+
+**Goal:** make the admin as easy as WordPress for a non-technical owner, without a new package and with the strict security policy unchanged.
+
+**Decision** (owner, 2026-11-28): "the admin panel should be as user friendly as possible, such as wordpress admin style"; chose a custom Webmoris theme over the Unfold package (Unfold needs Python 3.13 on the server and `unsafe-eval` on admin pages).
+
+### Tasks
+- Custom admin site: the menu is regrouped in plain language (Inbox, Sales, Our Work, Services, Pages, Settings), with friendly names; any model not listed lands in "Other", so nothing is lost.
+- Dark WordPress-style sidebar with icons, the current section expanded, other sections as hover/keyboard flyouts, and badges for new leads and payments to verify. No JavaScript (collapsible menu on phones).
+- Dashboard home: greeting, "Needs your attention" (new leads, payments to verify), quick actions, latest enquiries, "At a glance" counts, recent changes.
+- Black top bar with the Webmoris logo, "Visit site", the user name, password and log out; Lagoon colours across lists, forms, buttons and the login page; dark mode off.
+
+### Exit criteria
+- Every admin page (dashboard, lists, edit forms, login) works on desktop and phone with no console or CSP errors; every registered model is reachable from the menu; tests and ruff pass.
+
+---
+
 ## Future Phases (post-v1, from requirements §11)
 - AI chatbot on the Webmoris site (lead capture).
 - Testimonials, client logo strip and Google reviews. **Recommended first**, because they help most with trust.

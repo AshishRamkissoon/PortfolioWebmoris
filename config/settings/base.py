@@ -17,7 +17,7 @@ ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=[])
 
 INSTALLED_APPS = [
     "modeltranslation",  # must come before django.contrib.admin
-    "django.contrib.admin",
+    "apps.core.admin_apps.WebmorisAdminConfig",  # django.contrib.admin with the Webmoris admin site
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",

@@ -1,0 +1,710 @@
+/* Webmoris admin: WordPress-style layout in the site's Lagoon colours.
+   Colours match the site tokens in frontend/src/css/main.css. */
+
+:root {
+  color-scheme: light;
+  --wm-black: #0a0e13;
+  --wm-navy: #0f2233;
+  --wm-sidebar: #13202d;
+  --wm-sidebar-sub: #0c1822;
+  --wm-lagoon: #00717d;
+  --wm-lagoon-dark: #005a63;
+  --wm-ocean: #0067b8;
+  --wm-sea: #00b8c8;
+  --wm-coral: #ff6a48;
+  --wm-coral-deep: #c93a1f;
+  --wm-mist: #e2f5f6;
+  --wm-page: #f3f5f7;
+  --wm-border: #e3e9ed;
+  --wm-muted: #5a6e81;
+
+  /* Django admin variables */
+  --primary: var(--wm-lagoon);
+  --secondary: var(--wm-navy);
+  --accent: #ffb020;
+  --primary-fg: #fff;
+  --body-fg: #2c4053;
+  --body-bg: #fff;
+  --body-quiet-color: var(--wm-muted);
+  --body-medium-color: #4a5e72;
+  --body-loud-color: var(--wm-navy);
+  --header-color: #fff;
+  --header-branding-color: #fff;
+  --header-bg: var(--wm-black);
+  --header-link-color: #fff;
+  --breadcrumbs-fg: var(--wm-muted);
+  --breadcrumbs-link-fg: var(--wm-lagoon);
+  --breadcrumbs-bg: transparent;
+  --link-fg: var(--wm-lagoon);
+  --link-hover-color: var(--wm-ocean);
+  --link-selected-fg: var(--wm-lagoon-dark);
+  --hairline-color: var(--wm-border);
+  --border-color: #cbd5dc;
+  --darkened-bg: #f8fafb;
+  --selected-bg: var(--wm-mist);
+  --selected-row: #effafb;
+  --button-fg: #fff;
+  --button-bg: var(--wm-lagoon);
+  --button-hover-bg: var(--wm-lagoon-dark);
+  --default-button-bg: var(--wm-ocean);
+  --default-button-hover-bg: #00528f;
+  --close-button-bg: #5a6e81;
+  --close-button-hover-bg: #4a5e72;
+  --delete-button-bg: var(--wm-coral-deep);
+  --delete-button-hover-bg: #a52f18;
+  --object-tools-fg: #fff;
+  --object-tools-bg: var(--wm-lagoon);
+  --object-tools-hover-bg: var(--wm-lagoon-dark);
+  --font-family-primary: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body.wm-admin {
+  background: var(--wm-page);
+}
+
+/* ---------- Top bar ---------- */
+.wm-admin #header {
+  min-height: 52px;
+  padding: 0 24px;
+  background: var(--wm-black);
+  align-items: center;
+  gap: 16px;
+}
+.wm-admin #branding {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.wm-logo,
+.wm-logo:link,
+.wm-logo:visited {
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.wm-logo-dot {
+  color: var(--wm-coral);
+}
+.wm-visit,
+.wm-visit:link,
+.wm-visit:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgb(255 255 255 / 0.8);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.wm-visit:hover {
+  color: var(--wm-sea);
+}
+#user-tools.wm-user-tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.85rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.wm-user-tools a,
+.wm-user-tools a:link,
+.wm-user-tools a:visited,
+.wm-user-tools #logout-form button {
+  color: rgb(255 255 255 / 0.8);
+  border: 0;
+  text-decoration: none;
+}
+.wm-user-tools a:hover,
+.wm-user-tools #logout-form button:hover {
+  color: var(--wm-sea);
+  text-decoration: none;
+}
+.wm-hello {
+  color: rgb(255 255 255 / 0.65);
+}
+.wm-hello strong {
+  color: #fff;
+}
+
+/* Django underlines most links (selector specificity 1,1,2); menus, buttons and cards don't need it. */
+.wm-admin #container .wm-sidebar a,
+.wm-admin #container .wm-card a,
+.wm-admin #container .wm-visit,
+.wm-admin #container .wm-logo {
+  text-decoration: none;
+}
+.wm-admin #container .wm-card .wm-table a:hover,
+.wm-admin #container .wm-card .wm-log a:hover {
+  text-decoration: underline;
+}
+.wm-admin #user-tools,
+.wm-admin #user-tools #logout-form button {
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.wm-admin #user-tools a,
+.wm-admin #user-tools #logout-form button {
+  border-bottom: 0;
+  text-decoration: none;
+}
+
+/* ---------- Icons ---------- */
+.wm-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.wm-icon-sm {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Layout: the sidebar runs from the top bar to the bottom, like WordPress ---------- */
+#container:has(.wm-sidebar) {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  min-height: 100vh;
+}
+#container:has(.wm-sidebar) > #header {
+  grid-column: 1 / -1;
+}
+#container:has(.wm-sidebar) > nav {
+  grid-column: 2;
+  grid-row: 2;
+}
+#container:has(.wm-sidebar) > .main {
+  display: contents;
+}
+#container:has(.wm-sidebar) .wm-sidebar {
+  grid-column: 1;
+  grid-row: 2 / -1;
+}
+#container:has(.wm-sidebar) .main > .content {
+  grid-column: 2;
+  grid-row: 3;
+}
+#container:has(.wm-sidebar) > #footer {
+  grid-column: 2;
+}
+
+/* ---------- Sidebar (WordPress-style) ---------- */
+.wm-admin .main {
+  background: var(--wm-page);
+}
+.wm-sidebar {
+  position: relative;
+  z-index: 20;
+  flex: 0 0 220px;
+  background: var(--wm-sidebar);
+  color: #fff;
+}
+.wm-menu-toggle,
+.wm-menu-button {
+  display: none;
+}
+.wm-menu {
+  position: sticky;
+  top: 0;
+}
+.wm-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wm-menu > ul {
+  padding: 10px 0 24px;
+}
+.wm-menu li {
+  list-style: none;
+  padding: 0;
+}
+.wm-section {
+  position: relative;
+}
+.wm-section-link,
+.wm-section-link:link,
+.wm-section-link:visited {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  color: rgb(255 255 255 / 0.86);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.wm-section-link:hover,
+.wm-section:hover > .wm-section-link {
+  background: rgb(255 255 255 / 0.06);
+  color: var(--wm-sea);
+}
+.wm-section.is-current > .wm-section-link {
+  background: var(--wm-lagoon);
+  color: #fff;
+}
+.wm-badge {
+  margin-left: auto;
+  min-width: 20px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--wm-coral-deep);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+.wm-sub {
+  display: none;
+  background: var(--wm-sidebar-sub);
+}
+.wm-section.is-current > .wm-sub {
+  display: block;
+  padding: 6px 0;
+}
+.wm-sub a,
+.wm-sub a:link,
+.wm-sub a:visited {
+  display: block;
+  padding: 7px 16px 7px 46px;
+  color: rgb(255 255 255 / 0.72);
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+.wm-sub a:hover {
+  color: var(--wm-sea);
+}
+.wm-sub a[aria-current="page"] {
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+  /* Other sections open as a flyout on hover or keyboard focus, like WordPress. */
+  .wm-section:not(.is-current):hover > .wm-sub,
+  .wm-section:not(.is-current):focus-within > .wm-sub {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 210px;
+    padding: 6px 0;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 12px 28px -10px rgb(15 34 51 / 0.45);
+  }
+  .wm-section:not(.is-current) > .wm-sub a {
+    padding-left: 16px;
+  }
+}
+
+/* ---------- Content area ---------- */
+.wm-admin .main > .content {
+  min-width: 0;
+}
+.wm-admin #content {
+  padding: 24px 32px 40px;
+}
+.wm-admin #content h1 {
+  color: var(--wm-navy);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.wm-admin .breadcrumbs {
+  padding: 14px 32px 0;
+  font-size: 0.85rem;
+}
+.wm-admin .breadcrumbs a {
+  color: var(--wm-lagoon);
+}
+
+/* Lists and forms sit on white cards */
+.wm-admin #changelist,
+.wm-admin #content-main > form,
+.wm-admin .app-list .module,
+.wm-admin #content-main > .module {
+  background: #fff;
+  border: 1px solid var(--wm-border);
+  border-radius: 10px;
+}
+.wm-admin #content-main > form {
+  padding: 20px 24px;
+}
+.wm-admin #changelist {
+  padding: 8px;
+}
+.wm-admin .module h2,
+.wm-admin .module caption,
+.wm-admin .inline-group h2 {
+  background: var(--wm-navy);
+  color: #fff;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9rem;
+}
+.wm-admin fieldset.module h2 {
+  border-radius: 6px 6px 0 0;
+}
+.wm-admin #changelist-filter {
+  border-radius: 10px;
+  border: 1px solid var(--wm-border);
+}
+.wm-admin #changelist-filter h2 {
+  border-radius: 10px 10px 0 0;
+}
+.wm-admin .button,
+.wm-admin input[type="submit"],
+.wm-admin input[type="button"],
+.wm-admin .submit-row input,
+.wm-admin a.button {
+  border-radius: 6px;
+  font-weight: 600;
+}
+.wm-admin .object-tools a {
+  border-radius: 6px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.wm-admin .submit-row {
+  border-radius: 8px;
+  background: var(--wm-mist);
+  border: 1px solid #bfe6e9;
+}
+.wm-admin input[type="text"],
+.wm-admin input[type="email"],
+.wm-admin input[type="url"],
+.wm-admin input[type="number"],
+.wm-admin input[type="password"],
+.wm-admin input[type="search"],
+.wm-admin textarea,
+.wm-admin select {
+  border-radius: 6px;
+}
+.wm-admin input:focus,
+.wm-admin textarea:focus,
+.wm-admin select:focus {
+  outline: 2px solid var(--wm-sea);
+  outline-offset: 0;
+  border-color: var(--wm-lagoon);
+}
+.wm-admin .help,
+.wm-admin .helptext {
+  color: var(--wm-muted);
+}
+
+/* ---------- Dashboard ---------- */
+.wm-welcome {
+  margin: -4px 0 20px;
+  color: var(--wm-muted);
+  font-size: 1rem;
+}
+.wm-dash {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+}
+.wm-dash-main,
+.wm-dash-side {
+  display: grid;
+  gap: 20px;
+}
+.wm-card {
+  padding: 20px 22px;
+  border: 1px solid var(--wm-border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(15 34 51 / 0.04);
+}
+.wm-admin .wm-card h2 {
+  margin: 0 0 14px;
+  padding: 0;
+  background: none;
+  color: var(--wm-navy);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.wm-card ul {
+  margin: 0;
+  padding: 0;
+}
+.wm-card li {
+  list-style: none;
+}
+.wm-muted {
+  color: var(--wm-muted);
+}
+.wm-attention {
+  display: grid;
+  gap: 8px;
+}
+.wm-attention a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fff4ef;
+  color: var(--wm-navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+.wm-attention a:hover {
+  background: #ffe8de;
+}
+.wm-count {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--wm-coral-deep);
+  color: #fff;
+  font-size: 0.95rem;
+}
+.wm-all-good {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--wm-mist);
+  color: var(--wm-lagoon-dark);
+  font-weight: 600;
+}
+.wm-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.wm-admin .wm-table th {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--wm-border);
+  background: none;
+  color: var(--wm-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.wm-admin .wm-table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--wm-border);
+  vertical-align: middle;
+}
+.wm-table tr:last-child td {
+  border-bottom: 0;
+}
+.wm-status {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #eef2f5;
+  color: #4a5e72;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.wm-status.is-new {
+  background: #fde8e1;
+  color: var(--wm-coral-deep);
+}
+.wm-log {
+  display: grid;
+  gap: 10px;
+}
+.wm-log-kind {
+  display: inline-block;
+  min-width: 62px;
+  margin-right: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+.wm-log-kind.is-add {
+  background: var(--wm-mist);
+  color: var(--wm-lagoon-dark);
+}
+.wm-log-kind.is-change {
+  background: #e6f0fa;
+  color: var(--wm-ocean);
+}
+.wm-log-kind.is-del {
+  background: #fde8e1;
+  color: var(--wm-coral-deep);
+}
+.wm-actions {
+  display: grid;
+  gap: 6px;
+}
+.wm-actions a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--wm-border);
+  border-radius: 8px;
+  color: var(--wm-navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+.wm-actions a:hover {
+  border-color: var(--wm-lagoon);
+  background: var(--wm-mist);
+  color: var(--wm-lagoon-dark);
+}
+.wm-actions .wm-icon {
+  color: var(--wm-lagoon);
+}
+.wm-glance {
+  display: grid;
+  gap: 8px;
+}
+.wm-glance a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--wm-page);
+  color: var(--wm-navy);
+  text-decoration: none;
+}
+.wm-glance a:hover {
+  background: var(--wm-mist);
+}
+.wm-glance-num {
+  min-width: 2ch;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--wm-lagoon);
+}
+.wm-glance-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  line-height: 1.25;
+}
+.wm-glance-label small {
+  color: var(--wm-muted);
+  font-weight: 400;
+  font-size: 0.72rem;
+}
+
+/* ---------- Login page ---------- */
+body.login.wm-admin {
+  background: linear-gradient(160deg, var(--wm-mist), #fbfaf7 55%);
+}
+.login.wm-admin #container {
+  border-radius: 14px;
+  border: 1px solid var(--wm-border);
+  box-shadow: 0 24px 48px -24px rgb(15 34 51 / 0.35);
+  overflow: hidden;
+}
+.login.wm-admin #header {
+  justify-content: center;
+  padding: 18px 24px;
+}
+.login.wm-admin #content-main > form {
+  padding: 0;
+  border: 0;
+}
+.login.wm-admin .submit-row {
+  background: none;
+  border: 0;
+}
+
+/* ---------- Phones and tablets ---------- */
+@media (max-width: 1023px) {
+  #container:has(.wm-sidebar) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr auto;
+  }
+  #container:has(.wm-sidebar) .wm-sidebar {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #container:has(.wm-sidebar) > nav {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  #container:has(.wm-sidebar) .main > .content {
+    grid-column: 1;
+    grid-row: 4;
+  }
+  #container:has(.wm-sidebar) > #footer {
+    grid-column: 1;
+  }
+  .wm-sidebar {
+    flex: 0 0 auto;
+  }
+  .wm-menu {
+    position: static;
+    display: none;
+  }
+  .wm-menu-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .wm-menu-toggle {
+    display: block;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .wm-menu-toggle:focus-visible + .wm-menu-button {
+    outline: 2px solid var(--wm-sea);
+    outline-offset: -2px;
+  }
+  .wm-menu-toggle:checked ~ .wm-menu {
+    display: block;
+  }
+  .wm-sub {
+    display: block;
+  }
+  .wm-dash {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wm-admin #content {
+    padding: 16px;
+  }
+  .wm-admin .breadcrumbs {
+    padding: 12px 16px 0;
+  }
+}
+@media (max-width: 767px) {
+  .wm-admin #header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 10px 16px;
+  }
+  .wm-admin #user-tools.wm-user-tools {
+    margin: 0;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+  .wm-hello {
+    display: none;
+  }
+}

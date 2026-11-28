@@ -1,0 +1,29 @@
+{% load i18n admin_theme %}{% url 'admin:index' as dashboard_url %}
+{# WordPress-style menu. No JavaScript: on phones the checkbox below opens and closes it. #}
+<aside class="wm-sidebar">
+  <input type="checkbox" id="wm-menu-toggle" class="wm-menu-toggle">
+  <label for="wm-menu-toggle" class="wm-menu-button">{% wm_icon "menu" %}<span>{% translate "Menu" %}</span></label>
+  <nav class="wm-menu" aria-label="{% translate 'Admin menu' %}">
+    <ul>
+      <li class="wm-section{% if request.path == dashboard_url %} is-current{% endif %}">
+        <a class="wm-section-link" href="{{ dashboard_url }}"{% if request.path == dashboard_url %} aria-current="page"{% endif %}>{% wm_icon "home" %}<span>{% translate "Dashboard" %}</span></a>
+      </li>
+      {% for section in available_apps %}
+      <li class="wm-section{% if section.is_current %} is-current{% endif %}">
+        <a class="wm-section-link" href="{{ section.app_url }}">{% wm_icon section.icon %}<span>{{ section.name }}</span>{% if section.badge %}<span class="wm-badge" title="{% translate 'Needs your attention' %}">{{ section.badge }}</span>{% endif %}</a>
+        <ul class="wm-sub">
+          {% for model in section.models %}
+          <li>
+            {% if model.admin_url %}
+            <a href="{{ model.admin_url }}"{% if model.is_current %} aria-current="page"{% endif %}>{{ model.name }}</a>
+            {% else %}
+            <a href="{{ model.add_url }}">{{ model.name }}</a>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+</aside>

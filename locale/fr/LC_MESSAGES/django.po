@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Webmoris\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 11:20-0800\n"
+"POT-Creation-Date: 2026-11-28 10:37-0800\n"
 "PO-Revision-Date: 2026-10-31 12:00+0400\n"
 "Last-Translator: Webmoris\n"
 "Language-Team: French\n"
@@ -13,8 +13,187 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
+#: .\apps\core\admin_site.py:11
+msgid "Inbox"
+msgstr ""
+
+#: .\apps\core\admin_site.py:15
+msgid "Quote requests"
+msgstr ""
+
+#: .\apps\core\admin_site.py:16
+msgid "Ready-made enquiries"
+msgstr ""
+
+#: .\apps\core\admin_site.py:20
+msgid "Sales"
+msgstr ""
+
+#: .\apps\core\admin_site.py:24
+msgid "Orders"
+msgstr ""
+
+#: .\apps\core\admin_site.py:25
+msgid "Payment requests"
+msgstr ""
+
+#: .\apps\core\admin_site.py:26 .\apps\core\dashboard.py:109
+#: .\templates\pages\home.html:147 .\templates\services\list.html:49
+msgid "Packages"
+msgstr "Formules"
+
+#: .\apps\core\admin_site.py:30 .\templates\pages\work.html:4
+#: .\templates\pages\work.html:9 .\templates\partials\nav_links.html:3
+msgid "Our Work"
+msgstr "Nos réalisations"
+
+#: .\apps\core\admin_site.py:34 .\apps\core\dashboard.py:100
+#: .\templates\portfolio\partials\grid.html:3
+msgid "Projects"
+msgstr "Projets"
+
+#: .\apps\core\admin_site.py:35
+msgid "Project categories"
+msgstr ""
+
+#: .\apps\core\admin_site.py:36 .\apps\core\dashboard.py:104
+#: .\templates\pages\home.html:91 .\templates\pages\work.html:13
+#: .\templates\pages\work.html:23
+msgid "Ready-made websites"
+msgstr "Sites clés en main"
+
+#: .\apps\core\admin_site.py:37
+msgid "Industries"
+msgstr ""
+
+#: .\apps\core\admin_site.py:41 .\apps\core\admin_site.py:45
+#: .\apps\core\dashboard.py:108 .\templates\partials\nav_links.html:8
+#: .\templates\portfolio\detail.html:30 .\templates\services\list.html:4
+#: .\templates\services\list.html:9
+msgid "Services"
+msgstr "Services"
+
+#: .\apps\core\admin_site.py:46
+msgid "Service groups"
+msgstr ""
+
+#: .\apps\core\admin_site.py:50
+msgid "Pages"
+msgstr ""
+
+#: .\apps\core\admin_site.py:54
+msgid "Home: business types"
+msgstr ""
+
+#: .\apps\core\admin_site.py:55
+msgid "About page"
+msgstr ""
+
+#: .\apps\core\admin_site.py:56
+msgid "Team"
+msgstr ""
+
+#: .\apps\core\admin_site.py:57
+msgid "Process steps"
+msgstr ""
+
+#: .\apps\core\admin_site.py:58
+msgid "Promises"
+msgstr ""
+
+#: .\apps\core\admin_site.py:59 .\apps\core\models.py:437
+#: .\apps\core\templatetags\core_tags.py:107 .\apps\services\models.py:84
+#: .\templates\services\detail.html:67
+msgid "FAQ"
+msgstr "FAQ"
+
+#: .\apps\core\admin_site.py:60
+msgid "Legal pages"
+msgstr ""
+
+#: .\apps\core\admin_site.py:64
+msgid "Settings"
+msgstr ""
+
+#: .\apps\core\admin_site.py:68
+msgid "Site settings"
+msgstr ""
+
+#: .\apps\core\admin_site.py:69
+msgid "Users"
+msgstr ""
+
+#: .\apps\core\admin_site.py:70
+msgid "Groups"
+msgstr ""
+
+#: .\apps\core\admin_site.py:71
+msgid "PayPal log"
+msgstr ""
+
+#: .\apps\core\admin_site.py:96
+msgid "Webmoris admin"
+msgstr ""
+
+#: .\apps\core\admin_site.py:97 .\templates\admin\index.html:6
+#: .\templates\admin\nav_sidebar.html:9
+msgid "Dashboard"
+msgstr ""
+
+#: .\apps\core\admin_site.py:121 .\apps\leads\models.py:54
+msgid "Other"
+msgstr "Autre"
+
 #: .\apps\core\booking.py:37
 msgid "Use an https:// Calendly or Cal.com booking link."
+msgstr ""
+
+#: .\apps\core\dashboard.py:32
+msgid "new quote requests"
+msgstr ""
+
+#: .\apps\core\dashboard.py:41
+msgid "new ready-made enquiries"
+msgstr ""
+
+#: .\apps\core\dashboard.py:50
+msgid "Juice or bank payments to verify"
+msgstr ""
+
+#: .\apps\core\dashboard.py:61
+msgid "Quote request"
+msgstr ""
+
+#: .\apps\core\dashboard.py:81
+msgid "Edit site settings"
+msgstr ""
+
+#: .\apps\core\dashboard.py:82
+msgid "Add a project"
+msgstr ""
+
+#: .\apps\core\dashboard.py:86
+msgid "Add a ready-made website"
+msgstr ""
+
+#: .\apps\core\dashboard.py:89
+msgid "Add a service"
+msgstr ""
+
+#: .\apps\core\dashboard.py:90
+msgid "Add a question to the FAQ"
+msgstr ""
+
+#: .\apps\core\dashboard.py:91
+msgid "Edit the About page"
+msgstr ""
+
+#: .\apps\core\dashboard.py:110
+msgid "Team members"
+msgstr ""
+
+#: .\apps\core\dashboard.py:111
+msgid "FAQ questions"
 msgstr ""
 
 #: .\apps\core\forms.py:15
@@ -469,11 +648,6 @@ msgstr ""
 msgid "show on Contact"
 msgstr ""
 
-#: .\apps\core\models.py:437 .\apps\core\templatetags\core_tags.py:107
-#: .\apps\services\models.py:84 .\templates\services\detail.html:67
-msgid "FAQ"
-msgstr "FAQ"
-
 #: .\apps\core\models.py:438 .\apps\services\models.py:85
 msgid "FAQs"
 msgstr ""
@@ -748,10 +922,6 @@ msgstr "Identité visuelle & impression"
 #: .\apps\leads\models.py:53
 msgid "Photo & video"
 msgstr "Photo & vidéo"
-
-#: .\apps\leads\models.py:54
-msgid "Other"
-msgstr "Autre"
 
 #: .\apps\leads\models.py:57
 msgid "Under MUR 25,000"
@@ -1546,6 +1716,105 @@ msgstr "Retour à l'accueil"
 msgid "View Our Work"
 msgstr "Voir nos réalisations"
 
+#: .\templates\admin\base_site.html:18
+msgid "Visit site"
+msgstr ""
+
+#: .\templates\admin\base_site.html:25
+msgid "Hi,"
+msgstr ""
+
+#: .\templates\admin\base_site.html:26
+msgid "Change password"
+msgstr ""
+
+#: .\templates\admin\base_site.html:29
+msgid "Log out"
+msgstr ""
+
+#: .\templates\admin\index.html:9
+#, python-format
+msgid "Welcome back, %(name)s. Here's what's happening on your website."
+msgstr ""
+
+#: .\templates\admin\index.html:14 .\templates\admin\nav_sidebar.html:13
+msgid "Needs your attention"
+msgstr ""
+
+#: .\templates\admin\index.html:22
+msgid "All caught up. Nothing is waiting for you."
+msgstr ""
+
+#: .\templates\admin\index.html:28
+msgid "Latest enquiries"
+msgstr ""
+
+#: .\templates\admin\index.html:31
+msgid "Name"
+msgstr ""
+
+#: .\templates\admin\index.html:31 .\templates\pages\about.html:4
+#: .\templates\partials\nav_links.html:10
+msgid "About"
+msgstr "À propos"
+
+#: .\templates\admin\index.html:31 .\templates\pricing\order.html:74
+msgid "Status"
+msgstr "Statut"
+
+#: .\templates\admin\index.html:31
+msgid "Received"
+msgstr ""
+
+#: .\templates\admin\index.html:44
+msgid "No enquiries yet. They will appear here as soon as someone fills in a form on the website."
+msgstr ""
+
+#: .\templates\admin\index.html:50
+msgid "Your recent changes"
+msgstr ""
+
+#: .\templates\admin\index.html:56
+msgid "Added"
+msgstr ""
+
+#: .\templates\admin\index.html:56
+msgid "Deleted"
+msgstr ""
+
+#: .\templates\admin\index.html:56
+msgid "Changed"
+msgstr ""
+
+#: .\templates\admin\index.html:63
+msgid "Nothing yet. Your edits will be listed here."
+msgstr ""
+
+#: .\templates\admin\index.html:71
+msgid "Quick actions"
+msgstr ""
+
+#: .\templates\admin\index.html:76
+msgid "View the website"
+msgstr ""
+
+#: .\templates\admin\index.html:83
+msgid "At a glance"
+msgstr ""
+
+#: .\templates\admin\index.html:86
+#, python-format
+msgid "on the site, out of %(total)s"
+msgstr ""
+
+#: .\templates\admin\nav_sidebar.html:5 .\templates\partials\header.html:21
+msgid "Menu"
+msgstr "Menu"
+
+#: .\templates\admin\nav_sidebar.html:6
+msgid "Admin menu"
+msgstr ""
+
 #: .\templates\base.html:45
 msgid "Skip to content"
 msgstr "Aller au contenu"
@@ -1870,10 +2139,6 @@ msgstr "Demande pour %(name)s"
 msgid "Tell us a little about your business and we'll show you how this website would look with your brand."
 msgstr "Parlez-nous un peu de votre entreprise et nous vous montrerons ce site aux couleurs de votre marque."
 
-#: .\templates\pages\about.html:4 .\templates\partials\nav_links.html:10
-msgid "About"
-msgstr "À propos"
-
 #: .\templates\pages\about.html:9
 msgid "About us"
 msgstr "À propos de nous"
@@ -1928,11 +2193,6 @@ msgstr "Démo clé en main"
 msgid "Live preview"
 msgstr "Aperçu en direct"
 
-#: .\templates\pages\home.html:91 .\templates\pages\work.html:13
-#: .\templates\pages\work.html:23
-msgid "Ready-made websites"
-msgstr "Sites clés en main"
-
 #: .\templates\pages\home.html:91
 msgid "Launch fast with a ready-made site."
 msgstr "Lancez-vous vite avec un site clés en main."
@@ -1953,10 +2213,6 @@ msgstr "Ce que nous faisons"
 msgid "Websites, marketing and content, under one roof."
 msgstr "Sites web, marketing et contenu, sous un même toit."
 
-#: .\templates\pages\home.html:147 .\templates\services\list.html:49
-msgid "Packages"
-msgstr "Formules"
-
 #: .\templates\pages\home.html:147
 msgid "Tell us about your project. Get a tailored quote."
 msgstr "Parlez-nous de votre projet. Recevez un devis sur mesure."
@@ -1973,11 +2229,6 @@ msgstr "Toutes les formules"
 #: .\templates\pages\legal.html:9
 msgid "Last updated"
 msgstr "Dernière mise à jour"
-
-#: .\templates\pages\work.html:4 .\templates\pages\work.html:9
-#: .\templates\partials\nav_links.html:3
-msgid "Our Work"
-msgstr "Nos réalisations"
 
 #: .\templates\pages\work.html:12
 msgid "On this page"
@@ -2049,10 +2300,6 @@ msgstr "Tous droits réservés."
 msgid "Main"
 msgstr "Principal"
 
-#: .\templates\partials\header.html:21
-msgid "Menu"
-msgstr "Menu"
-
 #: .\templates\partials\language_switcher.html:2
 msgid "Language"
 msgstr "Langue"
@@ -2065,11 +2312,6 @@ msgstr "Portfolio"
 #: .\templates\partials\nav_links.html:6
 msgid "Ready-made Sites"
 msgstr "Sites clés en main"
-
-#: .\templates\partials\nav_links.html:8 .\templates\portfolio\detail.html:30
-#: .\templates\services\list.html:4 .\templates\services\list.html:9
-msgid "Services"
-msgstr "Services"
 
 #: .\templates\partials\nav_links.html:9 .\templates\pricing\list.html:4
 #: .\templates\pricing\list.html:11
@@ -2199,10 +2441,6 @@ msgstr "Vidéo"
 #: .\templates\portfolio\partials\cards.html:19
 msgid "Load more projects"
 msgstr "Voir plus de projets"
-
-#: .\templates\portfolio\partials\grid.html:3
-msgid "Projects"
-msgstr "Projets"
 
 #: .\templates\portfolio\partials\grid.html:4
 msgid "Filter projects by category"
@@ -2396,10 +2634,6 @@ msgstr "Facturation"
 #: .\templates\pricing\order.html:73
 msgid "Payment"
 msgstr "Paiement"
-
-#: .\templates\pricing\order.html:74
-msgid "Status"
-msgstr "Statut"
 
 #: .\templates\pricing\order.html:75
 msgid "Total"
@@ -2719,6 +2953,3 @@ msgstr "Nos combinaisons les plus demandées. Envoyez un court brief et nous vou
 
 #~ msgid "Request a quote"
 #~ msgstr "Demander un devis"
-
-#~ msgid "Price on request"
-#~ msgstr "Prix sur demande"

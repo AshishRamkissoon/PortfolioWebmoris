@@ -1,0 +1,95 @@
+{% extends "admin/base_site.html" %}
+{% load i18n humanize log admin_theme admin_filters %}
+
+{% block bodyclass %}{{ block.super }} wm-dashboard{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}<h1>{% translate "Dashboard" %}</h1>{% endblock %}
+
+{% block content %}
+<p class="wm-welcome">{% blocktranslate with name=user.get_short_name|default:user.get_username %}Welcome back, {{ name }}. Here's what's happening on your website.{% endblocktranslate %}</p>
+
+<div class="wm-dash">
+  <div class="wm-dash-main">
+    <section class="wm-card">
+      <h2>{% translate "Needs your attention" %}</h2>
+      {% if attention %}
+      <ul class="wm-attention">
+        {% for item in attention %}
+        <li><a href="{{ item.url }}"><span class="wm-count">{{ item.count }}</span> {{ item.label }} <span aria-hidden="true">&rarr;</span></a></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="wm-all-good">{% wm_icon "check" %}{% translate "All caught up. Nothing is waiting for you." %}</p>
+      {% endif %}
+    </section>
+
+    {% if can_see_leads %}
+    <section class="wm-card">
+      <h2>{% translate "Latest enquiries" %}</h2>
+      {% if latest_leads %}
+      <table class="wm-table">
+        <thead><tr><th scope="col">{% translate "Name" %}</th><th scope="col">{% translate "About" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Received" %}</th></tr></thead>
+        <tbody>
+          {% for lead in latest_leads %}
+          <tr>
+            <td><a href="{{ lead.url }}">{{ lead.name }}</a></td>
+            <td>{{ lead.kind }}</td>
+            <td><span class="wm-status{% if lead.is_new %} is-new{% endif %}">{{ lead.status }}</span></td>
+            <td>{{ lead.created_at|naturaltime }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="wm-muted">{% translate "No enquiries yet. They will appear here as soon as someone fills in a form on the website." %}</p>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <section class="wm-card">
+      <h2>{% translate "Your recent changes" %}</h2>
+      {% get_admin_log 8 as admin_log for_user user %}
+      {% if admin_log %}
+      <ul class="wm-log">
+        {% for entry in admin_log %}
+        <li>
+          <span class="wm-log-kind {% if entry.is_addition %}is-add{% elif entry.is_deletion %}is-del{% else %}is-change{% endif %}">{% if entry.is_addition %}{% translate "Added" %}{% elif entry.is_deletion %}{% translate "Deleted" %}{% else %}{% translate "Changed" %}{% endif %}</span>
+          {% if entry.is_deletion or not entry.get_admin_url %}{{ entry.object_repr|to_object_display_value }}{% else %}<a href="{{ entry.get_admin_url }}">{{ entry.object_repr|to_object_display_value }}</a>{% endif %}
+          <span class="wm-muted">· {% if entry.content_type %}{{ entry.content_type.name|capfirst }}{% endif %} · {{ entry.action_time|naturaltime }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="wm-muted">{% translate "Nothing yet. Your edits will be listed here." %}</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <div class="wm-dash-side">
+    {% if quick_actions %}
+    <section class="wm-card">
+      <h2>{% translate "Quick actions" %}</h2>
+      <ul class="wm-actions">
+        {% for action in quick_actions %}
+        <li><a href="{{ action.url }}">{% wm_icon action.icon %}<span>{{ action.label }}</span></a></li>
+        {% endfor %}
+        {% if site_url %}<li><a href="{{ site_url }}" target="_blank" rel="noopener noreferrer">{% wm_icon "external" %}<span>{% translate "View the website" %}</span></a></li>{% endif %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if glance %}
+    <section class="wm-card">
+      <h2>{% translate "At a glance" %}</h2>
+      <ul class="wm-glance">
+        {% for item in glance %}
+        <li><a href="{{ item.url }}"><span class="wm-glance-num">{{ item.live }}</span><span class="wm-glance-label">{{ item.label }}<small>{% blocktranslate with total=item.total %}on the site, out of {{ total }}{% endblocktranslate %}</small></span></a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}

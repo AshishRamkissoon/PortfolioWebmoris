@@ -15,9 +15,6 @@ from .models import (
     TrustPromise,
 )
 
-admin.site.site_header = "Webmoris admin"
-admin.site.site_title = "Webmoris admin"
-
 
 def image_preview(image_field, height=60):
     """Small thumbnail for admin lists and forms."""
@@ -32,7 +29,7 @@ class SingletonAdminMixin:
     """Admin for one-row models: no add/delete, and the list goes straight to the edit form."""
 
     def has_add_permission(self, request):
-        return not self.model.objects.exists()
+        return super().has_add_permission(request) and not self.model.objects.exists()
 
     def has_delete_permission(self, request, obj=None):
         return False
