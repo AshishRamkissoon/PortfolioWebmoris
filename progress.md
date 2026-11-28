@@ -28,7 +28,7 @@
 | 15 | Demo Conversion Tour ("See why it converts") | ✅ Completed | 2026-11-09 | 2026-11-09 | 2026-11-09 |
 | 16 | Clear Promises and FAQ | ✅ Completed | 2026-11-23 | 2026-11-23 | 2026-11-24 |
 | 17 | Admin Controls for Home, Promises and FAQ | ✅ Completed | 2026-11-24 | 2026-11-24 | 2026-11-24 |
-| 18 | "Lagoon" Light Theme | 🔵 Awaiting approval | 2026-11-25 | 2026-11-25 | |
+| 18 | "Lagoon" Light Theme | ✅ Completed | 2026-11-25 | 2026-11-25 | 2026-11-28 |
 
 ## Open Decisions / Blockers
 - [ ] Brand assets needed: logo, colours and fonts. Placeholder design tokens are in `frontend/src/css/main.css`.
@@ -49,6 +49,7 @@
 
 ## Activity Log
 <!-- Newest entry first. Format: YYYY-MM-DD — Phase N — event — short note -->
+- 2026-11-28 — Phase 18 — Approved — Owner: "Approve the white Lagoon design." Merged into main.
 - 2026-11-26 — Phase 18 — Owner change — "Our Work" (owner: only one portfolio project): one menu item and a new page `/our-work/` (FR "Nos réalisations") with the ready-made websites first (live demos, WhatsApp) and a separately labelled "Client projects" section, so demos are never presented as client work. Existing portfolio and ready-made pages and links unchanged (menu highlights "Our Work" on them); hero "View Our Work" goes to the new page; added to the sitemap. Admin → Site settings → Our Work page: on/off switch (untick to show Portfolio and Ready-made Sites separately again), page heading and intro (EN/FR). Menu hover is now white so only the current page is teal.
 - 2026-11-25 — Phase 18 — Owner change — WhatsApp button on every ready-made website card (green round button next to Live demo / Details), opening WhatsApp with a message about that website (EN/FR), using the Site settings number; hidden when no number is set. Also fixed: 4 French sentences with links had fallen back to English after the colour-class rename (privacy note, cookie banner, checkout terms, demos note) — restored, with a test; "Available" / "Coming soon" badges now translated (Disponible / Bientôt disponible).
 - 2026-11-25 — Phase 18 — Owner change — Top menu bar black (#0a0e13): white links and logo (coral dot), current page bright teal with gradient underline, white EN/FR pill, black mobile menu panel; "Get a Quote" keeps its gradient.
