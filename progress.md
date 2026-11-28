@@ -29,7 +29,7 @@
 | 16 | Clear Promises and FAQ | ✅ Completed | 2026-11-23 | 2026-11-23 | 2026-11-24 |
 | 17 | Admin Controls for Home, Promises and FAQ | ✅ Completed | 2026-11-24 | 2026-11-24 | 2026-11-24 |
 | 18 | "Lagoon" Light Theme | ✅ Completed | 2026-11-25 | 2026-11-25 | 2026-11-28 |
-| 19 | WordPress-style Admin | 🔵 Awaiting approval | 2026-11-28 | 2026-11-28 | |
+| 19 | WordPress-style Admin | ✅ Completed | 2026-11-28 | 2026-11-28 | 2026-11-28 |
 
 ## Open Decisions / Blockers
 - [ ] Brand assets needed: logo, colours and fonts. Placeholder design tokens are in `frontend/src/css/main.css`.
@@ -50,6 +50,7 @@
 
 ## Activity Log
 <!-- Newest entry first. Format: YYYY-MM-DD — Phase N — event — short note -->
+- 2026-11-28 — Phase 19 — Approved — Owner: "Go live now, as it is" (price shortcuts in lists not added). Merged into main and deployed to webmoris.com.
 - 2026-11-28 — Phase 19 — Ready for review — WordPress-style admin (branch `phase/19-admin-theme`), no new package, strict CSP unchanged.
   - **Menu** in plain language: Dashboard, Inbox (quote requests, ready-made enquiries), Sales (orders, payment requests, packages), Our Work, Services, Pages, Settings; models not listed fall under "Other". Dark sidebar with icons running from the top bar; current section open, others open as a flyout on hover/keyboard; coral badges for new leads and Juice/bank payments to verify. On phones a "Menu" button opens it (no JavaScript).
   - **Dashboard** (admin home): "Needs your attention" (links straight to filtered lists), latest enquiries, quick actions (site settings, add project / ready-made website / service / FAQ, About page, view site), "At a glance" counts, your recent changes. Users only see what their permissions allow.
