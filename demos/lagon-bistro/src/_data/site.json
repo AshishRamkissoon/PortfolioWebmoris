@@ -7,7 +7,7 @@
   "address": "Flic en Flac beach, Mauritius (fictional)",
   "location": { "lat": -20.2841, "lng": 57.3669, "name": "Flic en Flac beach" },
   "templateSlug": "lagon-bistro",
-  "agencyUrl": "https://webmoris.mu",
+  "agencyUrl": "https://webmoris.com",
   "lang": "en",
   "hours": [
     { "name": "Lunch", "time": "12:00 – 15:00" },

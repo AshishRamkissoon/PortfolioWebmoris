@@ -1,6 +1,6 @@
 # Webmoris demo kit
 
-Use this on **every public demo** of a ready-made website (for example `bistro.demo.webmoris.mu`).
+Use this on **every public demo** of a ready-made website (for example `lagonbistro.webmoris.com`).
 
 ## 1. Include the script
 Copy `demo-kit.js` into the demo's static files and add it to every page as the **first element inside `<body>`**, without `defer`. That way the bar is in place before the first paint and nothing jumps (no layout shift):
@@ -9,11 +9,11 @@ Copy `demo-kit.js` into the demo's static files and add it to every page as the 
 <body>
 <script src="/static/demo-kit.js"
         data-template="lagon-bistro"
-        data-agency="https://webmoris.mu"
+        data-agency="https://webmoris.com"
         data-lang="en"></script>
 ```
 
-- **`data-template`**: the template's slug on webmoris.mu. The bar's button opens that template's enquiry form.
+- **`data-template`**: the template's slug on webmoris.com. The bar's button opens that template's enquiry form.
 - **`data-lang`**: `en` or `fr`.
 
 If the demo has a fixed header, position it below the bar with `top: var(--demo-bar-h, 0px)`. The kit sets that variable to the bar's height.

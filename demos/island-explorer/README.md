@@ -1,6 +1,6 @@
 # Island Explorer — Webmoris demo website
 
-A **fictional** Mauritius tour operator, built as the live demo for the "Island Explorer" ready-made website on webmoris.mu.
+A **fictional** Mauritius tour operator, built as the live demo for the "Island Explorer" ready-made website on webmoris.com.
 
 It is a static site: Eleventy and Tailwind generate plain HTML, so it is fast, cheap to host and has nothing to hack.
 
@@ -35,7 +35,7 @@ npm run serve          # http://localhost:5002 (Eleventy dev server)
 
 `robots.txt` disallows everything. Follow the checklist in `demo_kit/README.md` before publishing.
 
-## Deploy (subdomain, e.g. `tours.demo.webmoris.mu`)
+## Deploy (subdomain, e.g. `islandexplorer.webmoris.com`)
 1. Run `npm run build` and upload `_site/` to `/srv/webmoris/demos/island-explorer/`.
 2. Add `deploy/nginx.conf.example` as a server block, then run `certbot --nginx -d tours.demo.<domain>`.
 3. In Webmoris admin, open the "Island Explorer" template and paste the URL into **Live demo URL**. This turns on the "Live demo" badge and button.

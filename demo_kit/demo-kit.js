@@ -6,8 +6,8 @@
  *
  *   <body>
  *   <script src="/demo-kit.js"
- *           data-template="lagon-bistro"            (slug on webmoris.mu)
- *           data-agency="https://webmoris.mu"
+ *           data-template="lagon-bistro"            (slug on webmoris.com)
+ *           data-agency="https://webmoris.com"
  *           data-lang="en"></script>                 ("en" or "fr")
  *
  * It (1) shows a "Demo website by Webmoris" bar linking to the enquiry form,
@@ -26,7 +26,7 @@
   if (!script) return;
   var config = {
     template: script.dataset.template || "",
-    agency: script.dataset.agency || "https://webmoris.mu",
+    agency: script.dataset.agency || "https://webmoris.com",
     lang: script.dataset.lang === "fr" ? "fr" : "en",
   };
   // Demos are written in one language, but the kit speaks French to French-speaking browsers.

@@ -10,11 +10,11 @@ Copy `.env.example` to `.env` on the server and fill it in.
 | Variable | Example |
 |---|---|
 | `SECRET_KEY` | long random string: `python -c "import secrets; print(secrets.token_urlsafe(50))"` |
-| `ALLOWED_HOSTS` | `webmoris.mu,www.webmoris.mu` |
-| `CSRF_TRUSTED_ORIGINS` | `https://webmoris.mu` |
+| `ALLOWED_HOSTS` | `webmoris.com,www.webmoris.com` |
+| `CSRF_TRUSTED_ORIGINS` | `https://webmoris.com` |
 | `DATABASE_URL` | `postgres://webmoris:PASSWORD@localhost:5432/webmoris` |
 | `EMAIL_URL` | `smtp+tls://USER:PASSWORD@smtp-relay.brevo.com:587` |
-| `DEFAULT_FROM_EMAIL` | `Webmoris <hello@webmoris.mu>` |
+| `DEFAULT_FROM_EMAIL` | `Webmoris <hello@webmoris.com>` |
 | `ADMIN_URL` | a private path such as `studio-7f3k2/` (not `admin/`) |
 | `CACHE_URL` | `dbcache://django_cache` (then run `createcachetable`) or `redis://localhost:6379/1` |
 | `TRUSTED_PROXY_COUNT` | `1` behind Nginx or a PaaS router |
