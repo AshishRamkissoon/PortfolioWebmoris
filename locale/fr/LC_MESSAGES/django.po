@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Webmoris\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 08:32-0800\n"
+"POT-Creation-Date: 2026-11-29 10:46-0800\n"
 "PO-Revision-Date: 2026-10-31 12:00+0400\n"
 "Last-Translator: Webmoris\n"
 "Language-Team: French\n"
@@ -102,7 +102,7 @@ msgid "Promises"
 msgstr ""
 
 #: .\apps\core\admin_site.py:59 .\apps\core\models.py:437
-#: .\apps\core\templatetags\core_tags.py:109 .\apps\services\models.py:84
+#: .\apps\core\templatetags\core_tags.py:110 .\apps\services\models.py:84
 #: .\templates\services\detail.html:67
 msgid "FAQ"
 msgstr "FAQ"
@@ -454,7 +454,7 @@ msgstr "Adapté au mobile"
 msgid "English & French"
 msgstr "Anglais & français"
 
-#: .\apps\core\models.py:258 .\apps\leads\models.py:77
+#: .\apps\core\models.py:258 .\apps\leads\models.py:91
 msgid "WhatsApp button"
 msgstr "Bouton WhatsApp"
 
@@ -707,7 +707,7 @@ msgstr ""
 msgid "One per line, e.g. “Table booking”. The first three float around the preview."
 msgstr ""
 
-#: .\apps\core\models.py:485 .\apps\leads\models.py:102
+#: .\apps\core\models.py:485 .\apps\leads\models.py:116
 #: .\apps\pricing\models.py:99 .\apps\pricing\models.py:252
 msgid "package"
 msgstr ""
@@ -740,19 +740,19 @@ msgstr ""
 msgid "hero business types"
 msgstr ""
 
-#: .\apps\core\templatetags\core_tags.py:93
+#: .\apps\core\templatetags\core_tags.py:94
 msgid "Our promises"
 msgstr "Nos engagements"
 
-#: .\apps\core\templatetags\core_tags.py:94
+#: .\apps\core\templatetags\core_tags.py:95
 msgid "No surprises, from quote to launch."
 msgstr "Aucune surprise, du devis à la mise en ligne."
 
-#: .\apps\core\templatetags\core_tags.py:95
+#: .\apps\core\templatetags\core_tags.py:96
 msgid "Clear commitments you can hold us to."
 msgstr "Des engagements clairs, que vous pouvez nous rappeler."
 
-#: .\apps\core\templatetags\core_tags.py:110
+#: .\apps\core\templatetags\core_tags.py:111
 #: .\templates\services\detail.html:67
 msgid "Questions we often get"
 msgstr "Questions fréquentes"
@@ -823,16 +823,16 @@ msgstr "Autre chose à nous dire ?"
 msgid "Paste a few links and tell us what you like about them."
 msgstr "Collez quelques liens et dites-nous ce qui vous plaît."
 
-#: .\apps\leads\forms.py:75
+#: .\apps\leads\forms.py:80
 msgid "Choose…"
 msgstr "Choisir…"
 
-#: .\apps\leads\forms.py:77 .\apps\leads\models.py:61
-#: .\apps\leads\models.py:68
+#: .\apps\leads\forms.py:82 .\apps\leads\models.py:75
+#: .\apps\leads\models.py:82
 msgid "Not sure yet"
 msgstr "Je ne sais pas encore"
 
-#: .\apps\leads\forms.py:81
+#: .\apps\leads\forms.py:86
 msgid "No, something new"
 msgstr "Non, quelque chose de nouveau"
 
@@ -927,165 +927,205 @@ msgstr "Identité visuelle & impression"
 msgid "Photo & video"
 msgstr "Photo & vidéo"
 
-#: .\apps\leads\models.py:57
+#: .\apps\leads\models.py:58
+msgid "Present your business and get contacted"
+msgstr "Présentez votre activité et soyez contacté"
+
+#: .\apps\leads\models.py:59
+msgid "Sell your products online, with payment"
+msgstr "Vendez vos produits en ligne, avec paiement"
+
+#: .\apps\leads\models.py:60
+msgid "Customers book a date or slot and pay online"
+msgstr "Vos clients réservent une date ou un créneau et paient en ligne"
+
+#: .\apps\leads\models.py:61
+msgid "We host and look after your site every month"
+msgstr "Nous hébergeons et entretenons votre site chaque mois"
+
+#: .\apps\leads\models.py:62
+msgid "One page for one offer or ad campaign"
+msgstr "Une seule page pour une offre ou une campagne publicitaire"
+
+#: .\apps\leads\models.py:63
+msgid "Social media posts, content and chatbots"
+msgstr "Publications sur les réseaux sociaux, contenus et chatbots"
+
+#: .\apps\leads\models.py:64
+msgid "One of our designs, ready in days"
+msgstr "Un de nos designs, prêt en quelques jours"
+
+#: .\apps\leads\models.py:65
+msgid "Logo, colours, business cards and flyers"
+msgstr "Logo, couleurs, cartes de visite et flyers"
+
+#: .\apps\leads\models.py:66
+msgid "Photos and videos for your site and social media"
+msgstr "Photos et vidéos pour votre site et vos réseaux sociaux"
+
+#: .\apps\leads\models.py:67
+msgid "Something else? Tell us about it"
+msgstr "Autre chose ? Parlez-nous-en"
+
+#: .\apps\leads\models.py:71
 msgid "Under MUR 25,000"
 msgstr "Moins de 25 000 MUR"
 
-#: .\apps\leads\models.py:58
+#: .\apps\leads\models.py:72
 msgid "MUR 25,000 – 75,000"
 msgstr "25 000 – 75 000 MUR"
 
-#: .\apps\leads\models.py:59
+#: .\apps\leads\models.py:73
 msgid "MUR 75,000 – 150,000"
 msgstr "75 000 – 150 000 MUR"
 
-#: .\apps\leads\models.py:60
+#: .\apps\leads\models.py:74
 msgid "Over MUR 150,000"
 msgstr "Plus de 150 000 MUR"
 
-#: .\apps\leads\models.py:64
+#: .\apps\leads\models.py:78
 msgid "1 page"
 msgstr "1 page"
 
-#: .\apps\leads\models.py:65
+#: .\apps\leads\models.py:79
 msgid "2–5 pages"
 msgstr "2 à 5 pages"
 
-#: .\apps\leads\models.py:66
+#: .\apps\leads\models.py:80
 msgid "6–10 pages"
 msgstr "6 à 10 pages"
 
-#: .\apps\leads\models.py:67
+#: .\apps\leads\models.py:81
 msgid "More than 10 pages"
 msgstr "Plus de 10 pages"
 
-#: .\apps\leads\models.py:72
+#: .\apps\leads\models.py:86
 msgid "Online booking"
 msgstr "Réservation en ligne"
 
-#: .\apps\leads\models.py:73
+#: .\apps\leads\models.py:87
 msgid "Online payments"
 msgstr "Paiement en ligne"
 
-#: .\apps\leads\models.py:74
+#: .\apps\leads\models.py:88
 msgid "Product catalogue / shop"
 msgstr "Catalogue produits / boutique"
 
-#: .\apps\leads\models.py:75
+#: .\apps\leads\models.py:89
 msgid "Blog or news"
 msgstr "Blog ou actualités"
 
-#: .\apps\leads\models.py:76
+#: .\apps\leads\models.py:90
 msgid "English and French"
 msgstr "Anglais et français"
 
-#: .\apps\leads\models.py:78
+#: .\apps\leads\models.py:92
 msgid "Contact / enquiry forms"
 msgstr "Formulaires de contact / demande"
 
-#: .\apps\leads\models.py:79
+#: .\apps\leads\models.py:93
 msgid "Photo or video gallery"
 msgstr "Galerie photo ou vidéo"
 
-#: .\apps\leads\models.py:80
+#: .\apps\leads\models.py:94
 msgid "SEO and Google setup"
 msgstr "SEO et configuration Google"
 
-#: .\apps\leads\models.py:81
+#: .\apps\leads\models.py:95
 msgid "Help writing the content"
 msgstr "Aide à la rédaction des textes"
 
-#: .\apps\leads\models.py:85
+#: .\apps\leads\models.py:99
 msgid "As soon as possible"
 msgstr "Dès que possible"
 
-#: .\apps\leads\models.py:86
+#: .\apps\leads\models.py:100
 msgid "Within a month"
 msgstr "Sous un mois"
 
-#: .\apps\leads\models.py:87
+#: .\apps\leads\models.py:101
 msgid "In 1–3 months"
 msgstr "Dans 1 à 3 mois"
 
-#: .\apps\leads\models.py:88
+#: .\apps\leads\models.py:102
 msgid "Flexible"
 msgstr "Flexible"
 
-#: .\apps\leads\models.py:90 .\apps\pricing\models.py:171
+#: .\apps\leads\models.py:104 .\apps\pricing\models.py:171
 #: .\apps\pricing\models.py:268
 msgid "company"
 msgstr "entreprise"
 
-#: .\apps\leads\models.py:91
+#: .\apps\leads\models.py:105
 msgid "project type"
 msgstr "type de projet"
 
-#: .\apps\leads\models.py:92
+#: .\apps\leads\models.py:106
 msgid "budget"
 msgstr "budget"
 
-#: .\apps\leads\models.py:93
+#: .\apps\leads\models.py:107
 msgid "timeline"
 msgstr "délai"
 
-#: .\apps\leads\models.py:104 .\apps\portfolio\models.py:44
+#: .\apps\leads\models.py:118 .\apps\portfolio\models.py:44
 #: .\apps\readymade\models.py:27 .\apps\readymade\models.py:53
 msgid "industry"
 msgstr ""
 
-#: .\apps\leads\models.py:105
+#: .\apps\leads\models.py:119
 msgid "current website"
 msgstr ""
 
-#: .\apps\leads\models.py:106
+#: .\apps\leads\models.py:120
 msgid "number of pages"
 msgstr ""
 
-#: .\apps\leads\models.py:107 .\apps\pricing\models.py:36
+#: .\apps\leads\models.py:121 .\apps\pricing\models.py:36
 msgid "features"
 msgstr ""
 
-#: .\apps\leads\models.py:108
+#: .\apps\leads\models.py:122
 msgid "websites you like"
 msgstr ""
 
-#: .\apps\leads\models.py:115
+#: .\apps\leads\models.py:129
 msgid "start from demo"
 msgstr ""
 
-#: .\apps\leads\models.py:118
+#: .\apps\leads\models.py:132
 msgid "attachment"
 msgstr "pièce jointe"
 
-#: .\apps\leads\models.py:123
+#: .\apps\leads\models.py:137
 msgid "Optional brief or brand files: PDF, Word, images or ZIP, max 10 MB."
 msgstr "Cahier des charges ou fichiers de marque (facultatif) : PDF, Word, images ou ZIP, 10 Mo max."
 
-#: .\apps\leads\models.py:127 .\apps\pricing\models.py:161
+#: .\apps\leads\models.py:141 .\apps\pricing\models.py:161
 msgid "quote request"
 msgstr ""
 
-#: .\apps\leads\models.py:128
+#: .\apps\leads\models.py:142
 msgid "quote requests"
 msgstr ""
 
-#: .\apps\leads\models.py:141
+#: .\apps\leads\models.py:155
 msgid "template"
 msgstr ""
 
-#: .\apps\leads\models.py:144
+#: .\apps\leads\models.py:158
 msgid "template name"
 msgstr ""
 
-#: .\apps\leads\models.py:145
+#: .\apps\leads\models.py:159
 msgid "business name"
 msgstr "nom de l'entreprise"
 
-#: .\apps\leads\models.py:148
+#: .\apps\leads\models.py:162
 msgid "template enquiry"
 msgstr ""
 
-#: .\apps\leads\models.py:149
+#: .\apps\leads\models.py:163
 msgid "template enquiries"
 msgstr ""
 

@@ -26,8 +26,8 @@
     <fieldset class="brief-step" data-step>
       <legend class="brief-step-title"><span class="brief-step-number">1</span>{% translate "What do you need?" %}</legend>
       <div class="brief-choices" role="radiogroup" aria-label="{{ form.project_type.label }}">
-        {% for choice in form.project_type %}
-          <label class="payment-option">{{ choice.tag }}<span class="payment-option-box font-semibold">{{ choice.choice_label }}</span></label>
+        {% for choice, hint in form.project_type_options %}
+          <label class="payment-option">{{ choice.tag }}<span class="payment-option-box"><span class="font-semibold">{{ choice.choice_label }}</span>{% if hint %}<span class="text-sm text-ink-300">{{ hint }}</span>{% endif %}</span></label>
         {% endfor %}
       </div>
       {% for error in form.project_type.errors %}<p class="form-error">{{ error }}</p>{% endfor %}

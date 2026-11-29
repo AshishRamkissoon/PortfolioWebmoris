@@ -64,6 +64,11 @@ class QuoteRequestForm(SpamProtectedForm):
             ),
         }
 
+    def project_type_options(self):
+        """(radio, hint) pairs, so each choice card can explain itself."""
+        hints = QuoteRequest.PROJECT_TYPE_HINTS
+        return [(radio, hints.get(radio.data["value"], "")) for radio in self["project_type"]]
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["message"].required = False

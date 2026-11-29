@@ -53,6 +53,20 @@ class QuoteRequest(Lead):
         PHOTO_VIDEO = "photo_video", _("Photo & video")
         OTHER = "other", _("Other")
 
+    # One-line explanations shown under each choice in the brief.
+    PROJECT_TYPE_HINTS = {
+        "website": _("Present your business and get contacted"),
+        "ecommerce": _("Sell your products online, with payment"),
+        "booking": _("Customers book a date or slot and pay online"),
+        "care": _("We host and look after your site every month"),
+        "landing": _("One page for one offer or ad campaign"),
+        "ai_marketing": _("Social media posts, content and chatbots"),
+        "readymade": _("One of our designs, ready in days"),
+        "branding": _("Logo, colours, business cards and flyers"),
+        "photo_video": _("Photos and videos for your site and social media"),
+        "other": _("Something else? Tell us about it"),
+    }
+
     class Budget(models.TextChoices):
         UNDER_25K = "under_25k", _("Under MUR 25,000")
         FROM_25K = "25k_75k", _("MUR 25,000 – 75,000")

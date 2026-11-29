@@ -312,3 +312,12 @@ def test_brief_renders_steps_that_work_without_js(client):
     assert "data-brief" in content and content.count("data-step>") == 6
     # Without JS every step is visible: steps are only hidden by the script.
     assert '<fieldset class="brief-step" data-step hidden' not in content
+
+
+def test_every_project_type_has_a_hint_shown_under_it(client):
+    assert set(QuoteRequest.PROJECT_TYPE_HINTS) == set(QuoteRequest.ProjectType.values)
+    content = client.get(URL).content.decode()
+    assert "Customers book a date or slot and pay online" in content
+    assert "One page for one offer or ad campaign" in content
+    fr = client.get("/fr/contact/").content.decode()
+    assert "Une seule page pour une offre ou une campagne publicitaire" in fr

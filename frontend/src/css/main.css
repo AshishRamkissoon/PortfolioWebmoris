@@ -233,7 +233,7 @@
   }
 
   .payment-option-box {
-    @apply flex flex-col gap-1 rounded-xl border border-ink-700 p-4 transition peer-checked:border-lagoon peer-checked:bg-lagoon/10 peer-focus-visible:outline-2 peer-focus-visible:outline-lagoon hover:border-ink-400;
+    @apply flex h-full flex-col gap-1 rounded-xl border border-ink-700 p-4 transition peer-checked:border-lagoon peer-checked:bg-lagoon/10 peer-focus-visible:outline-2 peer-focus-visible:outline-lagoon hover:border-ink-400;
   }
 
   /* Project brief: steps, choice cards and progress (steps only hide when JS runs). */
