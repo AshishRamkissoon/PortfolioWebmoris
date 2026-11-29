@@ -52,22 +52,52 @@ PROCESS = [
 ABOUT = {
     "story_title_en": "A Mauritian agency building for the web — and for AI.",
     "story_title_fr": "Une agence mauricienne qui construit pour le web — et pour l'IA.",
-    "story_en": "Webmoris helps businesses in Mauritius and abroad stand out online.\n\n"
-    "We combine modern web development with AI-powered marketing, so our clients get a website "
-    "that looks great and a marketing engine that keeps working for them.\n\n"
-    "(Demo text: replace it with your own story in admin.)",
-    "story_fr": "Webmoris aide les entreprises à Maurice et à l'étranger à se démarquer en ligne.\n\n"
-    "Nous associons développement web moderne et marketing propulsé par l'IA.\n\n"
-    "(Texte de démonstration : remplacez-le par votre histoire dans l'administration.)",
-    "mission_en": "Give every business a website and marketing that work as hard as they do.",
-    "mission_fr": "Offrir à chaque entreprise un site et un marketing aussi efficaces qu'elle.",
-    "values_en": "Quality: we sweat the details, from code to copy.\n"
-    "Transparency: clear prices, clear timelines, no surprises.\n"
-    "Results: we measure success by your growth.",
-    "values_fr": "Qualité : nous soignons chaque détail, du code aux textes.\n"
-    "Transparence : prix clairs, délais clairs, aucune surprise.\n"
-    "Résultats : nous mesurons notre succès à votre croissance.",
-    "tools": "Django, Python, Tailwind CSS, GSAP, Three.js, OpenAI, Figma, Google Analytics",
+    "story_en": "Webmoris is a web development and AI marketing studio based in Mauritius. "
+    "We help local businesses, and businesses abroad, look professional online and turn visitors "
+    "into customers.\n\n"
+    "Too many small businesses are stuck with a slow, outdated website, or none at all, because "
+    "getting one built feels expensive, technical and hard to follow. We started Webmoris to "
+    "change that: a fixed quote before we start, payment in stages, plain language at every step, "
+    "and a real person who answers your WhatsApp.\n\n"
+    "We build fast, modern websites in English and French, from a simple business site to an "
+    "online store or a booking site. For businesses in a hurry, our ready-made websites can be "
+    "online in days. Then we use AI to help you keep going: social media content, chatbots that "
+    "answer your customers day and night and marketing that keeps working after launch.\n\n"
+    "Every website comes with an easy admin panel, so you can update your texts, photos and "
+    "prices yourself, whenever you like.",
+    "story_fr": "Webmoris est un studio de développement web et de marketing par IA basé à "
+    "Maurice. Nous aidons les entreprises locales, et celles de l'étranger, à paraître "
+    "professionnelles en ligne et à transformer leurs visiteurs en clients.\n\n"
+    "Trop de petites entreprises gardent un site lent et dépassé, ou n'en ont pas du tout, parce "
+    "que faire créer un site semble cher, technique et difficile à suivre. Nous avons créé "
+    "Webmoris pour changer cela : un devis fixe avant de commencer, un paiement en plusieurs "
+    "fois, des explications simples à chaque étape, et une vraie personne qui répond à vos "
+    "messages WhatsApp.\n\n"
+    "Nous créons des sites rapides et modernes, en anglais et en français, du site vitrine à la "
+    "boutique en ligne ou au site de réservation. Pour les entreprises pressées, nos sites clés "
+    "en main peuvent être en ligne en quelques jours. Ensuite, l'IA vous aide à aller plus loin : "
+    "contenus pour les réseaux sociaux, chatbots qui répondent à vos clients jour et nuit, et un "
+    "marketing qui continue de travailler après la mise en ligne.\n\n"
+    "Chaque site est livré avec un espace d'administration simple, pour modifier vous-même vos "
+    "textes, vos photos et vos prix, quand vous le souhaitez.",
+    "mission_en": "Give every business in Mauritius a website and marketing that work as hard "
+    "as they do, at a fair price and without the jargon.",
+    "mission_fr": "Offrir à chaque entreprise mauricienne un site et un marketing aussi "
+    "travailleurs qu'elle, à un prix juste et sans jargon.",
+    "values_en": "Quality: We sweat the details, from the code to the last word on the page.\n"
+    "Transparency: A fixed quote, clear timelines and no surprise bills.\n"
+    "Simplicity: Plain language, and a website you can update yourself.\n"
+    "Reachability: A real person on email or WhatsApp, with a reply within one business day.\n"
+    "Results: We measure our success by the enquiries and sales your website brings you.",
+    "values_fr": "Qualité : Nous soignons chaque détail, du code au dernier mot de la page.\n"
+    "Transparence : Un devis fixe, des délais clairs et aucune facture surprise.\n"
+    "Simplicité : Des explications claires, et un site que vous pouvez modifier vous-même.\n"
+    "Disponibilité : Une vraie personne par e-mail ou WhatsApp, avec une réponse sous un jour "
+    "ouvré.\n"
+    "Résultats : Nous mesurons notre succès aux demandes et aux ventes que votre site vous "
+    "apporte.",
+    "tools": "Django, Python, Tailwind CSS, GSAP, Three.js, OpenAI, Figma, PayPal, "
+    "MCB Juice, Google Analytics",
 }
 
 TEAM = [

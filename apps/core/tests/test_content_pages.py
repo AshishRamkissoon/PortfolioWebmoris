@@ -174,6 +174,9 @@ def test_seed_demo_counts_and_markers():
     assert ProcessStep.objects.count() == 5
     assert all("(demo)" in m.name for m in TeamMember.objects.all())
     assert "## 9. Your rights" in LegalPage.objects.get(kind="privacy").body_en
+    about = AboutPage.load()
+    assert "demo" not in about.story_en.lower() and "démonstration" not in about.story_fr
+    assert len(about.values_list) == 5
     terms = LegalPage.objects.get(kind="terms")
     assert "## 4. Prices and payment" in terms.body_en
     assert "## 4. Prix et paiement" in terms.body_fr
