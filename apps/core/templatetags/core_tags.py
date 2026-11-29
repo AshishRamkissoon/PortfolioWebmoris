@@ -2,6 +2,7 @@ from django import template
 from django.conf import settings
 from django.template.defaultfilters import floatformat
 from django.urls import translate_url
+from django.utils.html import format_html, format_html_join
 from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 
@@ -109,3 +110,26 @@ def faq_section(context, page):
         "request": context.get("request"),
         "csp_nonce": context.get("csp_nonce", ""),
     }
+
+
+@register.filter
+def legal_body(text):
+    """Plain text to HTML for legal pages.
+
+    "## " starts a heading, "- " a bullet point, and a blank line a new paragraph.
+    Every piece of text is escaped, so admin input can never inject HTML.
+    """
+    parts = []
+    for block in (text or "").replace("\r\n", "\n").split("\n\n"):
+        lines = [line.strip() for line in block.split("\n") if line.strip()]
+        if lines and lines[0].startswith("## "):
+            parts.append(format_html("<h2>{}</h2>", lines.pop(0)[3:]))
+        if not lines:
+            continue
+        if all(line.startswith("- ") for line in lines):
+            items = format_html_join("", "<li>{}</li>", ((line[2:],) for line in lines))
+            parts.append(format_html("<ul>{}</ul>", items))
+        else:
+            breaks = format_html_join("", "<br>{}", ((line,) for line in lines[1:]))
+            parts.append(format_html("<p>{}{}</p>", lines[0], breaks))
+    return format_html_join("", "{}", ((part,) for part in parts))

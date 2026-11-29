@@ -1,8 +1,10 @@
 """Demo content for the About page, team, process and legal pages. Replace in admin.
 
-Team members are clearly marked "(demo)", and the legal pages say they must be replaced:
-neither should ever go live as if it were real.
+Team members are clearly marked "(demo)", and the privacy policy says it must be replaced:
+neither should ever go live as if it were real. The terms are real (apps/core/legal/).
 """
+
+from pathlib import Path
 
 from .models import (
     FAQ,
@@ -82,6 +84,19 @@ LEGAL_PLACEHOLDER = (
 )
 
 
+LEGAL_DIR = Path(__file__).resolve().parent / "legal"
+
+
+def terms_defaults():
+    """The real Terms & Conditions, kept in apps/core/legal/ so they're versioned with the code."""
+    return {
+        "title_en": "Terms & Conditions",
+        "title_fr": "Conditions générales",
+        "body_en": (LEGAL_DIR / "terms_en.txt").read_text(encoding="utf-8"),
+        "body_fr": (LEGAL_DIR / "terms_fr.txt").read_text(encoding="utf-8"),
+    }
+
+
 def seed_core_content(stdout=None):
     about = AboutPage.load()
     filled = [field for field, value in ABOUT.items() if not getattr(about, field)]
@@ -103,12 +118,14 @@ def seed_core_content(stdout=None):
         for order, (name, role_en, role_fr) in enumerate(TEAM):
             TeamMember.objects.create(name=name, role_en=role_en, role_fr=role_fr, order=order)
 
-    for kind, label in LegalPage.Kind.choices:
-        title = str(label)
-        LegalPage.objects.get_or_create(
-            kind=kind,
-            defaults={"title_en": title, "body_en": LEGAL_PLACEHOLDER.format(title=title.lower())},
-        )
+    LegalPage.objects.get_or_create(kind=LegalPage.Kind.TERMS, defaults=terms_defaults())
+    LegalPage.objects.get_or_create(
+        kind=LegalPage.Kind.PRIVACY,
+        defaults={
+            "title_en": "Privacy Policy",
+            "body_en": LEGAL_PLACEHOLDER.format(title="privacy policy"),
+        },
+    )
 
     if stdout:
         stdout.write(

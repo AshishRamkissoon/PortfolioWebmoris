@@ -90,6 +90,27 @@ def test_legal_body_is_escaped(client):
     assert "&lt;script&gt;" in content
 
 
+def test_legal_body_headings_bullets_and_escaping(client):
+    LegalPage.objects.create(
+        kind="terms",
+        title="Terms",
+        body="Intro line\nsecond line\n\n## 1. <b>Quotes</b>\n- Free\n- Fixed <i>\n\nAfter",
+    )
+    content = client.get("/en/terms/").content.decode()
+    assert "<p>Intro line<br>second line</p>" in content
+    assert "<h2>1. &lt;b&gt;Quotes&lt;/b&gt;</h2>" in content
+    assert "<ul><li>Free</li><li>Fixed &lt;i&gt;</li></ul>" in content
+    assert "<p>After</p>" in content
+
+
+def test_real_terms_render_in_both_languages(client):
+    from apps.core.demo import terms_defaults
+
+    LegalPage.objects.create(kind="terms", **terms_defaults())
+    assert "<h2>12. Cancellation and refunds</h2>" in client.get("/en/terms/").content.decode()
+    assert "<h2>12. Annulation et remboursement</h2>" in client.get("/fr/terms/").content.decode()
+
+
 def test_home_uses_featured_content(client):
     featured = ProjectFactory(title="Star project", is_featured=True)
     ProjectFactory(title="Regular project")
@@ -142,7 +163,10 @@ def test_seed_demo_counts_and_markers():
     assert WebsiteTemplate.objects.count() == 6
     assert ProcessStep.objects.count() == 5
     assert all("(demo)" in m.name for m in TeamMember.objects.all())
-    assert all(p.body.startswith("DEMO TEXT") for p in LegalPage.objects.all())
+    assert LegalPage.objects.get(kind="privacy").body.startswith("DEMO TEXT")
+    terms = LegalPage.objects.get(kind="terms")
+    assert "## 4. Prices and payment" in terms.body_en
+    assert "## 4. Prix et paiement" in terms.body_fr
     # Demo templates never link to a demo site that doesn't exist.
     assert not WebsiteTemplate.objects.exclude(demo_url="").exists()
     assert Service.objects.get(slug="ai-chatbots").related_projects.exists()

@@ -448,7 +448,13 @@ class LegalPage(models.Model):
 
     kind = models.CharField(_("page"), max_length=20, choices=Kind.choices, unique=True)
     title = models.CharField(_("title"), max_length=120)
-    body = models.TextField(_("content"), help_text=_("Plain text. Blank lines start paragraphs."))
+    body = models.TextField(
+        _("content"),
+        help_text=_(
+            "Plain text. Blank lines start paragraphs. Start a line with “## ” for a heading "
+            "and with “- ” for a bullet point."
+        ),
+    )
     updated_at = models.DateTimeField(_("last updated"), auto_now=True)
 
     class Meta:
