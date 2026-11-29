@@ -313,3 +313,15 @@ def test_hero_business_admin_and_seed(client):
     for url in [base, f"{base}add/", f"{base}{business.pk}/change/"]:
         assert client.get(url).status_code == 200, url
     assert 'value="photo_video"' in client.get(f"{base}add/").content.decode()
+
+
+def test_favicon_ico_redirects_to_static_file(client):
+    response = client.get("/favicon.ico")
+    assert response.status_code == 302
+    assert response["Location"].endswith("img/favicon.ico")
+
+
+def test_pages_link_the_favicons(client):
+    body = client.get("/en/").content.decode()
+    assert "img/favicon.svg" in body
+    assert "img/apple-touch-icon.png" in body

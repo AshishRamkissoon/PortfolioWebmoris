@@ -8,7 +8,7 @@
 
 {% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin-theme/webmoris-admin.css' %}" {% csp_nonce_attr %}>{% endblock %}
 
-{% block extrahead %}{{ block.super }}<link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">{% endblock %}
+{% block extrahead %}{{ block.super }}<link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="48x48"><link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml"><link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">{% endblock %}
 
 {% block bodyclass %}{{ block.super }} wm-admin{% endblock %}
 

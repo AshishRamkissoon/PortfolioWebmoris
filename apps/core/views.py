@@ -1,7 +1,8 @@
 import json
 
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, render
+from django.templatetags.static import static
 from django.urls import reverse
 from django.utils.http import urlencode
 from django.utils.translation import gettext as _
@@ -127,6 +128,12 @@ def about(request):
 def legal_page(request, kind):
     page = get_object_or_404(LegalPage, kind=kind)
     return render(request, "pages/legal.html", {"page": page})
+
+
+@require_GET
+def favicon_ico(request):
+    # Browsers and search engines ask for /favicon.ico; send them to the versioned file.
+    return HttpResponseRedirect(static("img/favicon.ico"))
 
 
 @require_GET
