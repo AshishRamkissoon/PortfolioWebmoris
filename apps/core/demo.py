@@ -1,7 +1,7 @@
 """Demo content for the About page, team, process and legal pages. Replace in admin.
 
-Team members are clearly marked "(demo)", and the privacy policy says it must be replaced:
-neither should ever go live as if it were real. The terms are real (apps/core/legal/).
+Team members are clearly marked "(demo)" so they never go live as if they were real.
+The legal pages are real texts, kept in apps/core/legal/.
 """
 
 from pathlib import Path
@@ -76,24 +76,21 @@ TEAM = [
     ("Team member 3 (demo)", "AI Marketing Specialist", "Spécialiste marketing IA"),
 ]
 
-LEGAL_PLACEHOLDER = (
-    "DEMO TEXT — replace this page with your real {title} before the site goes live. "
-    "Have it reviewed by a legal professional.\n\n"
-    "This page should explain, in plain language, how Webmoris handles the topics a visitor "
-    "would expect to find here."
-)
-
-
 LEGAL_DIR = Path(__file__).resolve().parent / "legal"
+LEGAL_TITLES = {
+    "terms": ("Terms & Conditions", "Conditions générales"),
+    "privacy": ("Privacy Policy", "Politique de confidentialité"),
+}
 
 
-def terms_defaults():
-    """The real Terms & Conditions, kept in apps/core/legal/ so they're versioned with the code."""
+def legal_defaults(kind):
+    """The real legal page texts, kept in apps/core/legal/ so they're versioned with the code."""
+    title_en, title_fr = LEGAL_TITLES[kind]
     return {
-        "title_en": "Terms & Conditions",
-        "title_fr": "Conditions générales",
-        "body_en": (LEGAL_DIR / "terms_en.txt").read_text(encoding="utf-8"),
-        "body_fr": (LEGAL_DIR / "terms_fr.txt").read_text(encoding="utf-8"),
+        "title_en": title_en,
+        "title_fr": title_fr,
+        "body_en": (LEGAL_DIR / f"{kind}_en.txt").read_text(encoding="utf-8"),
+        "body_fr": (LEGAL_DIR / f"{kind}_fr.txt").read_text(encoding="utf-8"),
     }
 
 
@@ -118,14 +115,8 @@ def seed_core_content(stdout=None):
         for order, (name, role_en, role_fr) in enumerate(TEAM):
             TeamMember.objects.create(name=name, role_en=role_en, role_fr=role_fr, order=order)
 
-    LegalPage.objects.get_or_create(kind=LegalPage.Kind.TERMS, defaults=terms_defaults())
-    LegalPage.objects.get_or_create(
-        kind=LegalPage.Kind.PRIVACY,
-        defaults={
-            "title_en": "Privacy Policy",
-            "body_en": LEGAL_PLACEHOLDER.format(title="privacy policy"),
-        },
-    )
+    for kind in LEGAL_TITLES:
+        LegalPage.objects.get_or_create(kind=kind, defaults=legal_defaults(kind))
 
     if stdout:
         stdout.write(

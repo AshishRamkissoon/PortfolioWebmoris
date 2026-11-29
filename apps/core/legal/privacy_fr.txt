@@ -1,0 +1,96 @@
+Cette politique explique quelles informations personnelles nous collectons lorsque vous visitez notre site ou travaillez avec nous, pourquoi nous les collectons, avec qui nous les partageons et quels sont vos droits. Nous respectons la loi mauricienne sur la protection des données de 2017 (Data Protection Act 2017).
+
+## 1. Qui sommes-nous
+Webmoris (« nous ») est un studio de développement web et de marketing par IA basé à Maurice. Nous sommes responsables des informations personnelles décrites dans cette politique.
+
+Pour toute question sur vos données, écrivez à contact@webmoris.com ou envoyez-nous un message WhatsApp au +230 5754 5423.
+
+## 2. Ce que nous collectons
+Lorsque vous demandez un devis :
+- Votre nom, votre adresse e-mail et, si vous le donnez, votre numéro de téléphone ou WhatsApp.
+- Votre entreprise, votre secteur et votre site actuel, si vous les indiquez.
+- Les détails de votre projet : type de projet, budget, délai, pages, fonctionnalités, sites que vous aimez, votre message et tout fichier joint.
+
+Lorsque vous vous renseignez sur un site prêt à l'emploi :
+- Votre nom, votre adresse e-mail, votre téléphone si vous le donnez, le nom de votre entreprise et votre message.
+
+Lorsque vous commandez ou payez :
+- Votre nom, votre adresse e-mail, votre téléphone, votre entreprise et vos remarques éventuelles.
+- La formule ou le service, le montant, le moyen de paiement, la référence de transaction et, pour MCB Juice ou un virement, la preuve de paiement que vous envoyez.
+- Si vous payez par PayPal, c'est PayPal qui traite votre carte ou votre compte. Nous ne voyons et ne conservons jamais ces informations. PayPal nous indique seulement si le paiement a réussi.
+
+Lorsque vous nous contactez par e-mail ou WhatsApp :
+- Vos messages et vos coordonnées.
+
+Automatiquement, lorsque vous visitez le site :
+- Des informations techniques comme votre adresse IP, votre type de navigateur et les pages consultées. Notre serveur les enregistre dans ses journaux pour assurer la sécurité et le bon fonctionnement du site.
+- La langue de la page (anglais ou français, visible dans l'adresse web) et la page depuis laquelle vous avez envoyé un formulaire.
+
+## 3. Pourquoi nous les utilisons
+- Pour répondre à votre demande et préparer votre devis, à votre demande.
+- Pour réaliser le travail commandé, encaisser les paiements et vous tenir informé de votre projet (exécution de notre accord).
+- Pour tenir notre comptabilité et nos registres fiscaux (obligation légale).
+- Pour protéger le site contre le spam, la fraude et les attaques (notre intérêt légitime à sécuriser nos services).
+- Pour comprendre comment les visiteurs utilisent le site, uniquement si vous acceptez les cookies de mesure d'audience (votre consentement).
+
+Nous ne vendons pas vos informations personnelles. Nous ne vous envoyons pas d'e-mails publicitaires sans votre demande, et vous pouvez les arrêter à tout moment.
+
+## 4. Cookies et technologies similaires
+Nous n'utilisons que ce dont le site a besoin, et la mesure d'audience si vous l'acceptez :
+- Cookie de sécurité : protège nos formulaires contre les abus. Nécessaire au fonctionnement du site.
+- Cookie de connexion : déposé uniquement pour notre équipe lorsqu'elle se connecte à l'espace d'administration.
+- Votre choix concernant les cookies : enregistré dans votre navigateur pour ne pas vous redemander.
+- Mesure d'audience (uniquement si vous cliquez sur Accepter) : si nous utilisons Google Analytics, il dépose des cookies pour mesurer les visites. Il ne se charge jamais avant votre accord, et vous pouvez changer d'avis en effaçant les données de navigation de notre site.
+
+Certaines pages peuvent afficher du contenu d'autres services, comme une vidéo YouTube ou Vimeo ou un calendrier de réservation Calendly. Ces services peuvent déposer leurs propres cookies lorsque vous lancez la vidéo ou utilisez le calendrier. Les vidéos YouTube utilisent le mode de confidentialité renforcée de YouTube.
+
+## 5. Avec qui nous les partageons
+Nous ne partageons que ce dont chaque service a besoin :
+- Hébergement : notre site et sa base de données sont hébergés par Hostinger.
+- E-mail : nos boîtes e-mail sont fournies par Hostinger.
+- Paiements : PayPal, ainsi que la MCB ou votre banque pour les paiements Juice et les virements.
+- WhatsApp (Meta), si vous choisissez de nous contacter ainsi.
+- Google Analytics, uniquement si vous acceptez les cookies de mesure d'audience.
+- Calendly, uniquement si vous réservez un appel par ce service.
+- Nos conseillers professionnels, comme un comptable, et les autorités publiques, uniquement lorsque la loi l'exige.
+
+## 6. Transferts hors de Maurice
+Certains de ces prestataires, dont notre hébergeur, conservent des données sur des serveurs situés hors de Maurice. Dans ce cas, nous choisissons des prestataires qui offrent des garanties appropriées pour vos données, comme l'exige le Data Protection Act 2017.
+
+## 7. Durée de conservation
+- Demandes et devis qui ne deviennent pas un projet : jusqu'à 24 mois, puis suppression.
+- Projets clients, commandes, factures et preuves de paiement : aussi longtemps que l'exige la loi fiscale et comptable, en général au moins 5 ans après la fin du projet.
+- Journaux du serveur : quelques semaines.
+- Sauvegardes : les copies de notre base de données sont conservées jusqu'à 14 jours, puis remplacées.
+
+## 8. Comment nous les protégeons
+- Tout le site utilise une connexion chiffrée (HTTPS).
+- Seule notre équipe a accès à l'espace d'administration, avec des mots de passe robustes.
+- Les fichiers que vous envoyez, comme les pièces jointes et les preuves de paiement, sont stockés de façon privée et ne sont jamais publiés sur le site.
+- Nous maintenons nos logiciels à jour et limitons l'accès au serveur.
+
+Aucun système n'est parfaitement sûr. Si une violation de données vous concernait, nous vous en informerions, ainsi que le Data Protection Office, comme la loi l'exige.
+
+## 9. Vos droits
+Selon le Data Protection Act 2017, vous pouvez nous demander :
+- De vous indiquer quelles informations personnelles nous détenons sur vous et de vous en donner une copie.
+- De corriger des informations inexactes ou incomplètes.
+- De supprimer vos informations, sauf si la loi nous oblige à les conserver.
+- De cesser d'utiliser vos informations pour une finalité donnée, ou de vous opposer à leur utilisation.
+- De retirer votre consentement à tout moment, par exemple pour les cookies de mesure d'audience.
+
+Pour exercer ces droits, écrivez à contact@webmoris.com. Nous répondons sous un mois. Nous pouvons d'abord vous demander de confirmer votre identité.
+
+Si notre réponse ne vous satisfait pas, vous pouvez vous adresser au Data Protection Office de Maurice (dataprotection.govmu.org).
+
+## 10. Enfants
+Nos services s'adressent aux entreprises et aux adultes. Nous ne collectons pas sciemment d'informations sur des enfants de moins de 16 ans.
+
+## 11. Autres sites
+Notre site renvoie vers d'autres sites, notamment nos sites de démonstration et les réseaux sociaux. Leurs propres politiques de confidentialité s'appliquent lorsque vous les visitez. Nos sites de démonstration sont de simples exemples : ils ne prennent ni vraies réservations ni vraies commandes.
+
+## 12. Modification de cette politique
+Nous pouvons mettre à jour cette politique de temps en temps. La date en haut de cette page indique la dernière version. En cas de changement important, nous l'indiquerons clairement sur le site.
+
+## 13. Contact
+Une question sur vos données ? Écrivez à contact@webmoris.com ou envoyez-nous un message WhatsApp au +230 5754 5423.

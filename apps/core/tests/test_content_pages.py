@@ -94,21 +94,31 @@ def test_legal_body_headings_bullets_and_escaping(client):
     LegalPage.objects.create(
         kind="terms",
         title="Terms",
-        body="Intro line\nsecond line\n\n## 1. <b>Quotes</b>\n- Free\n- Fixed <i>\n\nAfter",
+        body=(
+            "Intro line\nsecond line\n\n## 1. <b>Quotes</b>\n- Free\n- Fixed <i>\n\n"
+            "After\n- Lead-in list"
+        ),
     )
     content = client.get("/en/terms/").content.decode()
     assert "<p>Intro line<br>second line</p>" in content
     assert "<h2>1. &lt;b&gt;Quotes&lt;/b&gt;</h2>" in content
     assert "<ul><li>Free</li><li>Fixed &lt;i&gt;</li></ul>" in content
-    assert "<p>After</p>" in content
+    assert "<p>After</p><ul><li>Lead-in list</li></ul>" in content
 
 
-def test_real_terms_render_in_both_languages(client):
-    from apps.core.demo import terms_defaults
+@pytest.mark.parametrize(
+    "kind,heading_en,heading_fr",
+    [
+        ("terms", "12. Cancellation and refunds", "12. Annulation et remboursement"),
+        ("privacy", "9. Your rights", "9. Vos droits"),
+    ],
+)
+def test_real_legal_pages_render_in_both_languages(client, kind, heading_en, heading_fr):
+    from apps.core.demo import legal_defaults
 
-    LegalPage.objects.create(kind="terms", **terms_defaults())
-    assert "<h2>12. Cancellation and refunds</h2>" in client.get("/en/terms/").content.decode()
-    assert "<h2>12. Annulation et remboursement</h2>" in client.get("/fr/terms/").content.decode()
+    LegalPage.objects.create(kind=kind, **legal_defaults(kind))
+    assert f"<h2>{heading_en}</h2>" in client.get(f"/en/{kind}/").content.decode()
+    assert f"<h2>{heading_fr}</h2>" in client.get(f"/fr/{kind}/").content.decode()
 
 
 def test_home_uses_featured_content(client):
@@ -163,7 +173,7 @@ def test_seed_demo_counts_and_markers():
     assert WebsiteTemplate.objects.count() == 6
     assert ProcessStep.objects.count() == 5
     assert all("(demo)" in m.name for m in TeamMember.objects.all())
-    assert LegalPage.objects.get(kind="privacy").body.startswith("DEMO TEXT")
+    assert "## 9. Your rights" in LegalPage.objects.get(kind="privacy").body_en
     terms = LegalPage.objects.get(kind="terms")
     assert "## 4. Prices and payment" in terms.body_en
     assert "## 4. Prix et paiement" in terms.body_fr

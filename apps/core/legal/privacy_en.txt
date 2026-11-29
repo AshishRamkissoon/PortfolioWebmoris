@@ -1,0 +1,96 @@
+This policy explains what personal information we collect when you visit our website or work with us, why we collect it, who we share it with and what your rights are. We follow the Data Protection Act 2017 of Mauritius.
+
+## 1. Who we are
+Webmoris ("we", "us") is a web development and AI marketing studio based in Mauritius. We are responsible for the personal information described in this policy.
+
+For any question about your data, write to contact@webmoris.com or send us a WhatsApp message at +230 5754 5423.
+
+## 2. What we collect
+When you ask for a quote:
+- Your name, email address and, if you give it, your phone or WhatsApp number.
+- Your company, industry and current website, if you give them.
+- Your project details: type of project, budget, timeline, pages, features, websites you like, your message and any file you attach.
+
+When you ask about a ready-made website:
+- Your name, email address, phone number if given, business name and message.
+
+When you order or pay:
+- Your name, email address, phone number, company and any notes you add.
+- The package or service, the amount, the payment method, the transaction reference and, for MCB Juice or bank transfers, the proof of payment you upload.
+- If you pay with PayPal, PayPal handles your card or account details. We never see or store them. PayPal only tells us whether the payment succeeded.
+
+When you contact us by email or WhatsApp:
+- Your messages and contact details.
+
+Automatically, when you visit the site:
+- Technical information such as your IP address, browser type and the pages you open. Our server records this in its logs to keep the site secure and working.
+- The language of the page (English or French, shown in the web address) and the page you sent a form from.
+
+## 3. Why we use it
+- To reply to your enquiry and prepare your quote, at your request.
+- To deliver the work you ordered, take payments and send you updates about your project (to perform our agreement with you).
+- To keep accounting and tax records (because the law requires it).
+- To protect the site against spam, fraud and attacks (our legitimate interest in keeping our services safe).
+- To understand how visitors use the site, only if you accept analytics cookies (your consent).
+
+We do not sell your personal information. We do not send you marketing emails unless you have asked for them, and you can stop them at any time.
+
+## 4. Cookies and similar technologies
+We only use what the site needs, plus analytics if you accept them:
+- Security cookie: protects our forms against misuse. Needed for the site to work.
+- Sign-in cookie: only set for our own team when we sign in to the admin area.
+- Your cookie choice: saved in your browser so we don't ask you again.
+- Analytics (only if you click Accept): if we use Google Analytics, it sets cookies to measure visits. It never loads before you accept, and you can change your mind by clearing your browser data for our site.
+
+Some pages may show content from other services, such as a YouTube or Vimeo video or a Calendly booking calendar. These services may set their own cookies when you play the video or use the calendar. YouTube videos use YouTube's privacy-enhanced mode.
+
+## 5. Who we share it with
+We only share what each service needs to do its job:
+- Hosting: our website and its database are hosted by Hostinger.
+- Email: our mailboxes are provided by Hostinger.
+- Payments: PayPal, and MCB or your bank for Juice payments and bank transfers.
+- WhatsApp (Meta), if you choose to contact us that way.
+- Google Analytics, only if you accept analytics cookies.
+- Calendly, only if you book a call through it.
+- Our professional advisers, such as an accountant, and public authorities, only when the law requires it.
+
+## 6. Transfers outside Mauritius
+Some of these providers store data on servers outside Mauritius, including our hosting provider. When this happens, we choose providers that offer appropriate safeguards for your data, as the Data Protection Act 2017 requires.
+
+## 7. How long we keep it
+- Enquiries and quotes that don't become a project: up to 24 months, then deleted.
+- Client projects, orders, invoices and proofs of payment: as long as tax and accounting law requires, generally at least 5 years after the end of the project.
+- Server logs: a few weeks.
+- Backups: copies of our database are kept for up to 14 days, then overwritten.
+
+## 8. How we protect it
+- The whole site uses an encrypted connection (HTTPS).
+- Only our team can access the admin area, with strong passwords.
+- Files you upload, such as attachments and proofs of payment, are stored privately and are never published on the site.
+- We keep our software up to date and limit who can access the server.
+
+No system is perfectly secure. If a breach ever affects your data, we will inform you and the Data Protection Office as the law requires.
+
+## 9. Your rights
+Under the Data Protection Act 2017, you can ask us to:
+- Tell you what personal information we hold about you and give you a copy.
+- Correct information that is wrong or incomplete.
+- Delete your information, unless the law requires us to keep it.
+- Stop using your information for a particular purpose, or object to its use.
+- Withdraw your consent at any time, for example to analytics cookies.
+
+To use any of these rights, write to contact@webmoris.com. We will reply within one month. We may ask you to confirm your identity first.
+
+If you are not happy with our answer, you can complain to the Data Protection Office of Mauritius (dataprotection.govmu.org).
+
+## 10. Children
+Our services are for businesses and adults. We do not knowingly collect information from children under 16.
+
+## 11. Other websites
+Our site links to other websites, including our live demo sites and social networks. Their own privacy policies apply when you visit them. Our demo sites are examples only: they don't take real bookings or orders.
+
+## 12. Changes to this policy
+We may update this policy from time to time. The date at the top of this page shows the latest version. If we make an important change, we will make it clear on the site.
+
+## 13. Contact
+Questions about your privacy? Write to contact@webmoris.com or send us a WhatsApp message at +230 5754 5423.

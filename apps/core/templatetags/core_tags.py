@@ -1,3 +1,5 @@
+from itertools import groupby
+
 from django import template
 from django.conf import settings
 from django.template.defaultfilters import floatformat
@@ -124,12 +126,13 @@ def legal_body(text):
         lines = [line.strip() for line in block.split("\n") if line.strip()]
         if lines and lines[0].startswith("## "):
             parts.append(format_html("<h2>{}</h2>", lines.pop(0)[3:]))
-        if not lines:
-            continue
-        if all(line.startswith("- ") for line in lines):
-            items = format_html_join("", "<li>{}</li>", ((line[2:],) for line in lines))
-            parts.append(format_html("<ul>{}</ul>", items))
-        else:
-            breaks = format_html_join("", "<br>{}", ((line,) for line in lines[1:]))
-            parts.append(format_html("<p>{}{}</p>", lines[0], breaks))
+        # Runs of "- " lines become a list; other runs of lines become a paragraph.
+        for is_bullet, run in groupby(lines, key=lambda line: line.startswith("- ")):
+            run = list(run)
+            if is_bullet:
+                items = format_html_join("", "<li>{}</li>", ((line[2:],) for line in run))
+                parts.append(format_html("<ul>{}</ul>", items))
+            else:
+                breaks = format_html_join("", "<br>{}", ((line,) for line in run[1:]))
+                parts.append(format_html("<p>{}{}</p>", run[0], breaks))
     return format_html_join("", "{}", ((part,) for part in parts))
