@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Webmoris\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 10:46-0800\n"
+"POT-Creation-Date: 2026-11-29 11:58-0800\n"
 "PO-Revision-Date: 2026-10-31 12:00+0400\n"
 "Last-Translator: Webmoris\n"
 "Language-Team: French\n"
@@ -38,7 +38,7 @@ msgid "Payment requests"
 msgstr ""
 
 #: .\apps\core\admin_site.py:26 .\apps\core\dashboard.py:114
-#: .\templates\pages\home.html:147 .\templates\services\list.html:49
+#: .\templates\pages\home.html:149 .\templates\services\list.html:49
 msgid "Packages"
 msgstr "Formules"
 
@@ -57,7 +57,7 @@ msgid "Project categories"
 msgstr ""
 
 #: .\apps\core\admin_site.py:36 .\apps\core\dashboard.py:109
-#: .\templates\pages\home.html:91 .\templates\pages\work.html:13
+#: .\templates\pages\home.html:93 .\templates\pages\work.html:13
 #: .\templates\pages\work.html:23
 msgid "Ready-made websites"
 msgstr "Sites clés en main"
@@ -2224,48 +2224,53 @@ msgstr "Fonctionnalités courantes"
 msgid "From"
 msgstr "À partir de"
 
-#: .\templates\pages\home.html:69
+#: .\templates\pages\home.html:54
+#, python-format
+msgid "Hello %(name)s, I'd like to talk about a project for my business."
+msgstr "Bonjour %(name)s, j'aimerais parler d'un projet pour mon entreprise."
+
+#: .\templates\pages\home.html:71
 #, python-format
 msgid "Ready-made demo: %(name)s"
 msgstr "Démo de site clé en main : %(name)s"
 
-#: .\templates\pages\home.html:76
+#: .\templates\pages\home.html:78
 msgid "Ready-made demo"
 msgstr "Démo clé en main"
 
-#: .\templates\pages\home.html:76
+#: .\templates\pages\home.html:78
 msgid "Live preview"
 msgstr "Aperçu en direct"
 
-#: .\templates\pages\home.html:91
+#: .\templates\pages\home.html:93
 msgid "Launch fast with a ready-made site."
 msgstr "Lancez-vous vite avec un site clés en main."
 
-#: .\templates\pages\home.html:91
+#: .\templates\pages\home.html:93
 msgid "Pick a design for your industry and we'll customise it with your brand, content and domain."
 msgstr "Choisissez un design pour votre secteur et nous l'adaptons à votre marque, vos contenus et votre domaine."
 
-#: .\templates\pages\home.html:93
+#: .\templates\pages\home.html:95
 msgid "Browse all"
 msgstr "Tout voir"
 
-#: .\templates\pages\home.html:109
+#: .\templates\pages\home.html:111
 msgid "What we do"
 msgstr "Ce que nous faisons"
 
-#: .\templates\pages\home.html:109
+#: .\templates\pages\home.html:111
 msgid "Websites, marketing and content, under one roof."
 msgstr "Sites web, marketing et contenu, sous un même toit."
 
-#: .\templates\pages\home.html:147
+#: .\templates\pages\home.html:149
 msgid "Tell us about your project. Get a tailored quote."
 msgstr "Parlez-nous de votre projet. Recevez un devis sur mesure."
 
-#: .\templates\pages\home.html:148
+#: .\templates\pages\home.html:150
 msgid "Pick a starting point and answer a few quick questions. We reply with a fixed quote, then you start with a deposit and pay the balance at launch."
 msgstr "Choisissez un point de départ et répondez à quelques questions. Nous vous envoyons un devis fixe ; vous démarrez avec un acompte et réglez le solde à la mise en ligne."
 
-#: .\templates\pages\home.html:150 .\templates\pricing\checkout.html:9
+#: .\templates\pages\home.html:152 .\templates\pricing\checkout.html:9
 #: .\templates\services\list.html:52
 msgid "All packages"
 msgstr "Toutes les formules"

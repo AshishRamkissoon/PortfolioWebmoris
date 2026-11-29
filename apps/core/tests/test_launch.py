@@ -280,11 +280,24 @@ def test_hero_director_badge(client):
         photo=placeholder_image("jd", size=(80, 120), name="jd.png"),
         order=1,
     )
+    # No WhatsApp number: the badge links to the team section.
     content = client.get("/en/").content.decode()
     assert 'href="/en/about/#team"' in content and "Jane Director" in content
     assert "Director · " in content and 'alt="Jane Director"' in content
     assert ".webp" in content  # small thumbnail, not the full upload
     assert "Parlez-moi directement" in client.get("/fr/").content.decode()
+
+    # With a number: it opens WhatsApp with a message addressed to that person.
+    from apps.core.models import SiteSettings
+
+    settings_ = SiteSettings.load()
+    settings_.whatsapp_number = "23057545423"
+    settings_.save()
+    content = client.get("/en/").content.decode()
+    assert "https://wa.me/23057545423?text=Hello%20Jane%20Director%2C" in content
+    assert 'href="/en/about/#team"' not in content
+    fr = client.get("/fr/").content.decode()
+    assert "Bonjour%20Jane%20Director%2C" in fr
 
 
 def test_hero_without_business_types_or_demos(client):
